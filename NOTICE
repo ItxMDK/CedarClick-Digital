@@ -1,0 +1,57 @@
+Cedar Click Digital
+Copyright 2026 Cedar Click Digital
+
+This product includes software developed at Cedar Click Digital.
+
+-------------------------------------------------------------------------------
+WHAT THE APACHE 2.0 LICENCE COVERS
+-------------------------------------------------------------------------------
+
+The source code in this repository (the Next.js application, components,
+scripts and configuration) is licensed under the Apache License, Version 2.0.
+A full copy of that licence is in the LICENSE file.
+
+Under Apache 2.0, anyone who receives a copy of this software is granted a
+permission to use, modify and redistribute the code, subject to the conditions
+in that licence. Apache 2.0 is a recognised open-source licence; the code
+portion of this repository is therefore open source.
+
+-------------------------------------------------------------------------------
+WHAT THE LICENCE DOES NOT COVER
+-------------------------------------------------------------------------------
+
+The Apache 2.0 licence grants rights to the *code*. It does not grant rights to
+the following, which remain the exclusive property of Cedar Click Digital:
+
+  * The Cedar Click name, logo and brand identity.
+  * The written marketing content, service descriptions, articles, blog posts
+    and glossary definitions authored for this site.
+  * Photography, illustration and other creative assets, which are used under
+    their own licences (see the section below).
+  * Client information, proposals, pricing logic and commercial terms.
+
+Reusing the code does not give anyone the right to present themselves as Cedar
+Click, to use the Cedar Click name or branding, or to republish the site's
+editorial content as their own. Trademark and copyright in the brand and the
+content are reserved. See section 6 of the Apache 2.0 licence, which states
+that the licence does not grant permission to use the licensor's trade names,
+trademarks, service marks or product names.
+
+If you require the whole repository — code and content — to be proprietary and
+confidential, Apache 2.0 is the wrong licence for that goal. A proprietary or
+"all rights reserved" licence, or a source-available licence such as the
+Business Source License, would be the appropriate choice. This NOTICE does not
+and cannot convert Apache 2.0 into a closed licence.
+
+-------------------------------------------------------------------------------
+THIRD-PARTY ASSETS
+-------------------------------------------------------------------------------
+
+Photography is sourced from Unsplash and used under the Unsplash License. It is
+editorial art direction and does not depict named clients or Cedar Click staff.
+
+Icons are provided by Lucide (ISC License) and Simple Icons via react-icons,
+each under its own licence.
+
+All third-party dependencies in package.json remain under their respective
+licences.

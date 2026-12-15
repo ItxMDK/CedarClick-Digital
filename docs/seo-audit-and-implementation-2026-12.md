@@ -76,6 +76,34 @@ has three unique sections and three unique FAQs.
 "Industries We Serve" carries no query intent. Now
 "Industry Marketing — 12 Sector Playbooks".
 
+### A defect I introduced and then fixed
+
+Adding those eight service sections also introduced a problem worth recording,
+because it shows why the guardrail exists.
+
+`data/services/index.js` merges FAQs from three places — the enhancement, the
+service record itself, and the shared category set — and de-duplicates them by
+**exact question text only**. My first draft of the new FAQs asked questions
+that were already answered in the service records, in slightly different words:
+
+- `chatgpt-search-visibility` already asked "Do you block or allow AI crawlers?";
+  my draft asked "Should we allow or block AI crawlers?".
+- `brand-entity-optimization` already asked "Which profiles matter most?" and
+  "How long does alignment take?".
+- `lead-nurturing` already asked "How long should a nurture sequence be?".
+- `seo` and `technical-seo` already asked "Do you guarantee first-page
+  rankings?" and "Do you implement the fixes or just report them?".
+
+Because the match is exact, both versions survived into the rendered page: the
+same question twice, phrased differently. That reads as careless and splits the
+page's own answer targeting.
+
+Rewrote all of those question sets to cover ground the records do not already
+cover, and added a **near-duplicate detector** to the audit script: it strips
+stop words, compares the remaining word sets, and fails any two questions on one
+page that share 60% or more of their significant words. That catches this class
+of mistake mechanically instead of relying on a human re-reading every page.
+
 ### Guardrails added
 
 `scripts/audit-data.mjs` (run with `npm run check:data`) now fails on:

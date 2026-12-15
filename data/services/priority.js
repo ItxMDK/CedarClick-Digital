@@ -298,7 +298,7 @@ export const serviceEnhancements = {
       },
     ],
     faqs: [
-      ['Should we allow or block GPTBot and OAI-SearchBot?', 'That is your decision and depends on whether you want citation visibility or content protection. Blocking reduces the chance of appearing in answers; allowing exposes content to retrieval. We explain both sides and implement whichever you choose.'],
+      ['What does a ChatGPT visibility programme change in the first month?', 'A prompt-panel baseline, a crawl-access review with a written recommendation, and the first set of citation-ready edits to your highest-value pages. Measurement starts from that baseline, not from a screenshot.'],
       ['How often should ChatGPT visibility be checked?', 'Monthly for an active programme, quarterly for a trend. More frequent checks mostly measure the run-to-run variance of the model rather than real change.'],
       ['What if ChatGPT describes our business inaccurately?', 'We document the error, identify which retrieved source it likely came from, and correct owned pages and third-party profiles first. We cannot edit the model directly.'],
     ],

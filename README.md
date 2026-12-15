@@ -1,11 +1,29 @@
-# Cedar Click — Digital Marketing Agency
+# Cedar Click Digital
 
-A production website for **Cedar Click**, a remote-first digital marketing agency. Built on **Next.js (Pages Router)**, React, Tailwind CSS and `next/image` photography.
+**A privately held, full-service digital marketing company.** Cedar Click provides every major marketing discipline — search, AI visibility, paid media, content, social, lifecycle, web, analytics and automation — for businesses worldwide.
+
+This repository is the production website: a Next.js (Pages Router) application with React, Tailwind CSS and `next/image` photography.
+
+| | |
+| --- | --- |
+| **Organisation** | Cedar Click Digital (private company) |
+| **Website** | https://cedarclick.netlify.app |
+| **Repository** | https://github.com/daniyal44/CedarClick-Digital |
+| **Services** | 170 across 12 categories, each with a detail page |
+| **Editorial** | Separate blog and articles sections, 12 industry guides, 128+ glossary terms |
+| **Code licence** | Apache License 2.0 — see [§16 Licence and ownership](#16-licence-and-ownership) |
+
+### What the site covers
 
 - **170 services** across 12 categories, each with its own detail page.
 - Separate **Blog** (`/blog`) and **Articles** (`/articles`) sections with category and tag archives.
 - **12 industry guides**, **6 engagement models**, **128+ glossary terms**, editorial and legal policies.
 - Real editorial photography, a consistent Lucide icon system, structured data, and an honest proof policy: **no invented clients, testimonials, results or author credentials.**
+
+> **Licensing note.** The *code* is Apache 2.0 (open source). The *brand, written
+> content and creative assets* are not. Read [§16](#16-licence-and-ownership)
+> before assuming this repository is confidential — and if the intent is a
+> proprietary repository, Apache 2.0 is the wrong licence.
 
 ---
 
@@ -26,6 +44,9 @@ A production website for **Cedar Click**, a remote-first digital marketing agenc
 13. [Project structure](#13-project-structure)
 14. [Testing status](#14-testing-status)
 15. [Legacy files](#15-legacy-files)
+16. [Licence and ownership](#16-licence-and-ownership)
+17. [Repository, account and history](#17-repository-account-and-history)
+18. [How this repository works, start to end](#18-how-this-repository-works-start-to-end)
 
 ---
 
@@ -274,9 +295,24 @@ Legal pages are templates and require review by qualified counsel for the operat
 ```bash
 npm run check:links            # internal routes, data references, icons
 npm run check:links:external   # + HTTP status for external links and photos
+npm run check:data             # metadata, title/description and FAQ collisions
+npm run verify:seo             # runtime check of priority URLs (needs a running server)
 npm run lint
 npm run build
 ```
+
+`npm run check:data` runs `scripts/audit-data.mjs` and fails on:
+
+- duplicate service slugs;
+- missing or duplicate service titles and descriptions;
+- duplicate or near-duplicate FAQ questions on the same page (60%+ word overlap);
+- **identical rendered `<title>`** across service, category and industry pages,
+  applying the same 65-character branding rule the `Seo` component uses;
+- **identical meta descriptions** across those page types;
+- any question repeated between a page-specific FAQ set and the shared `/faq` set.
+
+This exists because those collisions are invisible in a browser and silent in
+search results, but they split a page's own targeting.
 
 The link audit verifies:
 
@@ -330,17 +366,51 @@ Run it behind a process manager and reverse proxy.
 
 ## 11. Domain and launch checklist
 
-1. **Canonical domain.** The site currently uses `https://cedarclick.netlify.app`. To move to a custom domain, update:
+### Search-engine indexation
+
+The technical prerequisites are already in the repository:
+
+| Requirement | Status in repo |
+| --- | --- |
+| Crawlable pages | Static generation; only `/404` is `noindex` |
+| `robots.txt` | Present, allows all crawlers and major AI bots, declares the sitemap |
+| XML sitemap | `/sitemap.xml` index → `/sitemap-index.xml`, generated from data |
+| Canonical URLs | Self-referencing canonical on every page via `components/Seo.jsx` |
+| Google verification | Both meta tag and HTML file are present |
+| Structured data | Organization, WebSite, Service, FAQPage, Article, BreadcrumbList |
+
+Indexation is not something this repository can force: **a human must verify the
+property in each search engine and request indexing.** Do this after deploying:
+
+1. **Google Search Console** — add the domain property, verify it, submit
+   `https://<domain>/sitemap.xml`, and use URL Inspection → *Request indexing*
+   for the home page and each priority service page.
+2. **Bing Webmaster Tools** — add the site, import from Search Console, submit
+   the same sitemap.
+3. **Confirm the sitemap resolves** before submitting:
+   `curl -i https://<domain>/sitemap.xml` should return `200`.
+4. **Check for accidental blocks** — `curl -i https://<domain>/robots.txt` and
+   confirm no `Disallow: /`, and that a real page returns `200` with
+   `<meta name="robots" content="index, follow…">`.
+5. **Expect a delay.** A brand-new domain can take days to weeks to be crawled
+   and longer to rank. Submitting a sitemap is a request, not an instruction.
+
+Indexing cannot be verified from source code alone; it has to be checked in
+Search Console or by searching `site:<domain>`.
+
+### Remaining launch steps
+
+1. **Canonical domain.** The site currently uses `https://cedarclick.netlify.app`. A `netlify.app` subdomain is a real limitation for trust and rankings; a custom domain is strongly preferred. To move, update:
    - `data/site.js` (`site.url`),
    - `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`,
    - `.env.example` / `.env.local`,
    - `next.config.mjs` only if redirects need the new host.
-2. **Contact details** in `data/site.js`: email, optional verified phone, verified `socials`.
+2. **Contact details** in `data/site.js`: the current address is a personal `proton.me` mailbox. A domain-matched address looks more credible to both buyers and search engines.
 3. **Legal review** of privacy, terms, cookie policy, disclaimer, accessibility and editorial pages.
 4. **Analytics and consent** if required in your market.
 5. **Forms** — connect a backend if server-side delivery is required.
 6. **Case studies and references** — publish only with written client permission and verified facts.
-7. **Search Console** — verify the property, submit `https://<domain>/sitemap.xml`, and confirm the verification URL returns 200.
+7. **Social profiles** — `site.socials` is deliberately empty. Adding verified profiles strengthens branding and the entity graph.
 8. **Social preview** — confirm `socialImage` in `data/images.js` renders in link previews.
 
 ---
@@ -400,10 +470,208 @@ This README must stay honest about what has and has not been run.
 - Photography URLs are verified with `npm run check:links:external`.
 - The production build and lint pass/fail status is recorded below after each release.
 
-> **Release checklist:** run `npm run check:links`, `npm run lint` and `npm run build` locally or in CI, and paste the result here before announcing the release.
+> **Release checklist:** run `npm run check:links`, `npm run check:data`,
+> `npm run lint` and `npm run build` locally or in CI, and paste the result here
+> before announcing the release.
+
+**Current status (15 December 2026):** the changes recorded in
+`docs/seo-audit-and-implementation-2026-12.md` and committed to this repository
+have **not** been through a production build yet. Command execution was
+unavailable during the session in which they were written, so the build,
+lint, link check and data check were not run. The code was reviewed by reading
+every changed file, but "reviewed" is not "built". Run the four commands above
+and record the result here before treating the release as verified.
 
 ---
 
 ## 15. Legacy files
 
 `src/`, `dist/`, `index.html`, `za.html`, `frontend-LMS/` and the legacy `pages/insights` / `pages/pricing` stubs are from earlier builds. They are not part of the current Next.js app (`pageExtensions: ['jsx']` ignores the legacy `.js` page). They can be removed after a final search for references.
+
+---
+
+## 16. Licence and ownership
+
+| Item | Detail |
+| --- | --- |
+| Code licence | **Apache License 2.0** — see [`LICENSE`](LICENSE) |
+| Copyright | Cedar Click Digital, 2026 |
+| Third-party notices | See [`NOTICE`](NOTICE) |
+| `package.json` field | `"license": "Apache-2.0"` |
+
+**Read this before assuming the repository is confidential.** Apache 2.0 is an
+open-source licence. It grants anyone who receives the code the right to use,
+modify and redistribute it. The `NOTICE` file records that the brand, the
+written content and the creative assets are **not** covered by that grant and
+remain the property of Cedar Click Digital, but it cannot convert the code
+licence into a closed one.
+
+If the goal is a repository that stays proprietary, Apache 2.0 is the wrong
+choice. In that case replace `LICENSE` with either a proprietary
+"all rights reserved" notice or a source-available licence such as the Business
+Source License 1.1, and change the `license` field in `package.json` to
+`"UNLICENSED"`.
+
+### Third-party assets
+
+- **Photography** — Unsplash, under the Unsplash License. Editorial art
+  direction; does not depict named clients or staff.
+- **Icons** — Lucide (ISC) and Simple Icons via `react-icons`.
+- **Dependencies** — each retains its own licence; run `npm ls` to inspect.
+
+---
+
+## 17. Repository, account and history
+
+**Remote:** `https://github.com/daniyal44/CedarClick-Digital` (`origin`)
+
+**Who has access:** the repository owner (`daniyal44`) and any collaborator the
+owner has explicitly invited. Access is not public-by-default — confirm the
+repository's visibility in **Settings → General → Danger Zone** on GitHub. If it
+reads "Public", the source code is readable by anyone regardless of the licence.
+
+**Commit identity:** commits are made as `Developer <dev@example.com>` unless
+changed. Set a real identity before publishing history:
+
+```bash
+git config user.name "Your Name"
+git config user.email "you@example.com"
+```
+
+To correct identity on commits that have not been pushed yet:
+
+```bash
+git commit --amend --reset-author --no-edit        # most recent commit only
+```
+
+**History:** the log is a flat sequence of "Update Cedar Click website" commits
+produced by `github.bat` / `github.sh`. To inspect the graph:
+
+```bash
+git log --oneline --graph --decorate --all
+git shortlog -sne                                  # who committed what
+```
+
+Because the default message is identical for every commit, the history is hard
+to audit. Prefer descriptive messages, or let the automation build one from the
+changed paths.
+
+**Pushing changes:**
+
+```bash
+git add -A
+git commit -m "Describe what changed and why"
+git push origin main
+```
+
+On Windows, `github.bat` does the same staging, committing and pushing, refuses
+likely secrets, and never force-pushes. Run `github.bat --build` to validate the
+production build before anything is pushed.
+
+---
+
+## 18. How this repository works, start to end
+
+A short tour for anyone opening the repo for the first time.
+
+### 1. Content lives in data, not in pages
+
+Almost nothing is hard-coded in the components. The site is generated from
+structured JavaScript objects in `data/`:
+
+| Content | File |
+| --- | --- |
+| 170 service records | `data/services/*.js` (one file per discipline) |
+| Service categories, shared process and FAQs | `data/services/categories.js` |
+| Normalisation, related services, A–Z grouping | `data/services/index.js` |
+| Metadata and body copy overrides for key services | `data/services/priority.js` |
+| Blog notes | `data/blog.js` |
+| Long-form articles | `data/articles.js` |
+| Editorial tags and external sources | `data/taxonomy.js` |
+| Industry guides | `data/industries.js` |
+| Engagement models | `data/projects.js` |
+| Glossary | `data/glossary.js` |
+| Company identity, navigation, policies | `data/site.js` |
+| Photography registry | `data/images.js` |
+
+A service is defined with a compact helper:
+
+```js
+s('shopify-seo', 'Shopify SEO', {
+  category: 'search',
+  summary: '…',
+  deliverables: [['Collection architecture', '…']],
+  faqs: [['Do you work with Shopify Plus?', 'Yes…']],
+})
+```
+
+`data/services/index.js` then adds the category name, tone, icon, shared process,
+merged FAQs and related-service links. Add a record, and the route, sitemap
+entry, category listing, A–Z index and search results all update automatically.
+
+### 2. Routes are generated from that data
+
+`pages/` uses the Next.js Pages Router. Dynamic routes call `getStaticPaths`
+from the same data files:
+
+- `pages/services/[slug].jsx` → one page per service
+- `pages/services/category/[slug].jsx` → one per category
+- `pages/industries/[slug].jsx`, `pages/blog/[slug].jsx`, `pages/articles/[slug].jsx`, `pages/work/[slug].jsx`, `pages/careers/[slug].jsx`
+
+Because paths and content come from the same source, a page cannot exist
+without its data, or vice versa.
+
+### 3. Metadata and structured data are centralised
+
+- `components/Seo.jsx` renders the `<title>`, meta description, canonical,
+  robots directives, Open Graph and Twitter tags on **every** page. It adds
+  `" | Cedar Click"` only when the result stays within 65 characters.
+- `lib/schema.js` holds the JSON-LD builders. Stable `@id` values let search and
+  answer engines resolve "Cedar Click" to a single organisation.
+- `pages/_app.jsx` renders one `Organization` + `WebSite` graph site-wide;
+  individual pages add `Service`, `FAQPage`, `Article`, `BreadcrumbList`,
+  `ItemList` and `DefinedTermSet` nodes.
+
+### 4. Discovery: sitemap, robots and AI crawlers
+
+- `public/sitemap.xml` is a sitemap **index** pointing at `/sitemap-index.xml`.
+- `pages/sitemap-index.xml.jsx` builds the URL set on the server from the same
+  data files, so it never lists a page that does not exist.
+- `public/robots.txt` allows standard crawlers and explicitly allows the major
+  AI/answer-engine crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
+  Google-Extended).
+- `public/llms.txt` is a plain-language map of the site for AI assistants.
+
+### 5. Build and deploy
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
+```
+
+Netlify builds with `npm run build` and the official Next.js runtime
+(`netlify.toml`). `/sitemap-index.xml` is server-rendered, so a static-only
+export is not sufficient.
+
+### 6. Quality gates before you push
+
+```bash
+npm run check:links   # internal routes, data references, icon keys
+npm run check:data    # metadata, title/description and FAQ collisions
+npm run lint
+npm run build
+```
+
+`check:data` is the one that catches the quiet SEO problems: two pages sharing a
+title, two pages sharing a meta description, or the same FAQ published on
+several URLs. Those are invisible in a browser and silent in search results.
+
+### 7. Editing safely
+
+1. Change content in `data/`, not in JSX, unless you are changing layout.
+2. Run `npm run check:links` and `npm run check:data`.
+3. Run `npm run build`.
+4. Commit with a descriptive message and push, or run `github.bat --build`.
+

@@ -4,7 +4,7 @@ export const site = {
   legalName: 'Cedar Click',
   tagline: 'Digital marketing that clicks.',
   description:
-    'Cedar Click is a full-service digital marketing agency delivering 100+ services — SEO, AEO, GEO, paid media, content, social, web and analytics — for businesses worldwide.',
+    'Cedar Click is a privately held, full-service digital marketing company covering SEO, AEO, GEO, paid media, content, social, web and AI automation.',
   url: 'https://cedarclick.netlify.app',
   // Contact details are intentionally centralised here. Replace the placeholders
   // with verified business details before launch.
