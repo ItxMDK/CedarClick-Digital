@@ -54,7 +54,7 @@ for (const path of priority) {
   const url = `${base}${path}`
   const response = await fetch(url)
   const html = await response.text()
-  const title = match(html, /<title>([^<]+)<\/title>/i)
+  const title = match(html, /<title[^>]*>([^<]+)<\/title>/i)
   const description = match(html, /<meta name="description" content="([^"]*)"/i)
   const canonical = match(html, /<link rel="canonical" href="([^"]*)"/i)
   const h1s = (html.match(/<h1\b/gi) || []).length
@@ -75,7 +75,8 @@ for (const path of priority) {
   if (!description) issues.push('missing description')
   if (title.length > 65) issues.push(`title ${title.length} chars`)
   if (description.length > 158) issues.push(`description ${description.length} chars`)
-  if (!canonical.endsWith(path === '/' ? base : path)) issues.push(`canonical ${canonical}`)
+  const expectedCanonical = `https://cedarclick.netlify.app${path === '/' ? '' : path}`
+  if (canonical !== expectedCanonical) issues.push(`canonical ${canonical}`)
   if (h1s !== 1) issues.push(`${h1s} h1 tags`)
   if (robots.includes('noindex')) issues.push('unexpected noindex')
   if (!ldValid) issues.push('invalid JSON-LD')
@@ -93,7 +94,7 @@ for (const path of priority) {
       failures += 1
       console.log('    ✗ SEO title override not rendered')
     }
-    if (!html.includes('How Multi-Location SEO works in practice')) {
+    if (!/How (<!-- -->)?Multi-Location SEO(<!-- -->)? works in practice/.test(html)) {
       failures += 1
       console.log('    ✗ service detail section not rendered')
     }
