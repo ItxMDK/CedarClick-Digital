@@ -82,7 +82,7 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title={`${serviceCount} Digital Marketing Services`}
+        title="Digital Marketing Services — SEO, AEO, GEO & Paid"
         description={`Explore ${serviceCount} digital marketing services from Cedar Click: SEO, AEO, GEO, paid media, content, social, email, web, analytics and more. No public price list — every engagement is scoped around the outcome.`}
         pageType="CollectionPage"
       />

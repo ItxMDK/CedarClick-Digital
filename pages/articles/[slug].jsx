@@ -1,6 +1,7 @@
 import PostDetail from '../../components/PostDetail'
 import { articles, getArticle } from '../../data/articles'
 import { articleSources, tagsFor } from '../../data/taxonomy'
+import { servicesForPost } from '../../data/related'
 
 export default function ArticlePage({ post, related }) {
   return (
@@ -13,6 +14,7 @@ export default function ArticlePage({ post, related }) {
       bodyLabel="In this guide"
       tags={tagsFor('articles', post.slug)}
       sources={articleSources[post.slug] || []}
+      services={servicesForPost(post.slug)}
     />
   )
 }

@@ -44,7 +44,7 @@ export default function WhyCedarClickPage() {
   return (
     <>
       <Seo
-        title="Why Choose Cedar Click"
+        title="Why Choose Cedar Click | Senior-Led Digital Marketing"
         description="Why businesses choose Cedar Click: senior-led delivery, one SEO/AEO/GEO visibility programme, measurement before spend, no invented proof and full account ownership."
       />
 

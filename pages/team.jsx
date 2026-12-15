@@ -14,7 +14,7 @@ export default function TeamPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Practice Areas"
+        title="Digital Marketing Team & Practice Areas"
         description="Cedar Click’s practice areas: search and AI visibility, paid media, content and brand, social, lifecycle automation, web, CRO and analytics. Senior-led, remote-first, worldwide."
       />
 

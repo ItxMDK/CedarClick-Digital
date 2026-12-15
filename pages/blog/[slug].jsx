@@ -1,6 +1,7 @@
 import PostDetail from '../../components/PostDetail'
 import { blogPosts, getBlogPost } from '../../data/blog'
 import { tagsFor } from '../../data/taxonomy'
+import { servicesForPost } from '../../data/related'
 
 export default function BlogPostPage({ post, related }) {
   return (
@@ -12,6 +13,7 @@ export default function BlogPostPage({ post, related }) {
       sectionHref="/blog"
       bodyLabel="In this note"
       tags={tagsFor('blog', post.slug)}
+      services={servicesForPost(post.slug)}
     />
   )
 }

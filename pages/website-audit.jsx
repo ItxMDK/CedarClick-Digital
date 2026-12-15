@@ -64,7 +64,7 @@ export default function WebsiteAuditPage() {
   return (
     <>
       <Seo
-        title="Free Website Audit Service"
+        title="Free Website Audit Service — SEO & Technical Check"
         description="Request a free preliminary website audit from Cedar Click: technical health, content and intent, search visibility, measurement quality and conversion basics. No obligation."
       />
       <script

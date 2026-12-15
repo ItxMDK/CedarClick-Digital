@@ -6,7 +6,7 @@
 - Name: Cedar Click
 - Type: Full-service digital marketing agency
 - Coverage: Worldwide, remote-first
-- Services: 169 services across 12 categories
+- Services: 170 services across 12 categories
 - Core disciplines: SEO, AEO, GEO, paid media, content, social, lifecycle, web and CRO, analytics, AI automation, digital PR, industry marketing
 - Contact: ItxMDK@proton.me
 - Pricing: scoped per engagement; no public price list
@@ -36,6 +36,16 @@
 
 ## Flagship services
 - [SEO](https://cedarclick.netlify.app/services/seo)
+- [Voice Search SEO Services](https://cedarclick.netlify.app/services/voice-search-optimization)
+- [AI Overviews SEO Services](https://cedarclick.netlify.app/services/google-ai-overviews-optimization)
+- [SEO Website Migration Services](https://cedarclick.netlify.app/services/website-migration-seo)
+- [Multi-Location SEO Services](https://cedarclick.netlify.app/services/multi-location-seo)
+- [Local SEO Services](https://cedarclick.netlify.app/services/local-seo)
+- [Shopify SEO Services](https://cedarclick.netlify.app/services/shopify-seo)
+- [Landing Page Design Services](https://cedarclick.netlify.app/services/landing-page-design)
+- [PPC Audit Services](https://cedarclick.netlify.app/services/ppc-audit)
+- [YouTube SEO Services](https://cedarclick.netlify.app/services/youtube-seo)
+- [Online Reputation Management & Monitoring](https://cedarclick.netlify.app/services/online-reputation-management)
 - [Answer Engine Optimization (AEO)](https://cedarclick.netlify.app/services/answer-engine-optimization)
 - [Generative Engine Optimization (GEO)](https://cedarclick.netlify.app/services/generative-engine-optimization)
 - [Google Ads](https://cedarclick.netlify.app/services/google-ads)

@@ -40,7 +40,7 @@ export default function ArticlesPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Articles & Guides"
+        title="Digital Marketing Articles & SEO Guides"
         description="In-depth digital marketing guides from Cedar Click: SEO, AEO, GEO, content strategy, paid media, CRO, lifecycle, analytics and brand. Updated for 2026."
         pageType="CollectionPage"
       />

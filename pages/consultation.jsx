@@ -29,7 +29,7 @@ export default function ConsultationPage() {
   return (
     <>
       <Seo
-        title="Request a Consultation"
+        title="Request a Digital Marketing Consultation"
         description="Request a consultation with Cedar Click. A 30–45 minute conversation with a practice lead to diagnose the business goal, funnel and constraint. No pitch deck, no obligation."
       />
       <script

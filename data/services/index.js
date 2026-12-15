@@ -13,6 +13,7 @@ import { strategyServices } from './strategy'
 import { analyticsServices } from './analytics'
 import { reputationServices } from './reputation'
 import { industryServices } from './industries'
+import { priorityServices, serviceEnhancements } from './priority'
 
 const groups = [
   ['search', searchServices],
@@ -28,6 +29,7 @@ const groups = [
   ['analytics', analyticsServices],
   ['reputation', reputationServices],
   ['industries', industryServices],
+  ['search', priorityServices],
   ['content', extraServices],
 ]
 
@@ -54,22 +56,35 @@ function uniqueFaqs(primary = [], secondary = []) {
 }
 
 export const services = annotated.map((service) => {
+  const enhancement = serviceEnhancements[service.slug] || {}
   const category = getCategory(service.categorySlug)
-  const explicitRelated = (service.relatedSlugs || []).map((slug) => serviceIndex[slug]).filter(Boolean)
+  const explicitRelated = [...(enhancement.related || []), ...(service.relatedSlugs || [])]
+    .map((slug) => serviceIndex[slug])
+    .filter(Boolean)
   const sameCategory = annotated.filter(
-    (item) => item.slug !== service.slug && item.categorySlug === service.categorySlug
+    (item) =>
+      item.slug !== service.slug &&
+      item.categorySlug === service.categorySlug &&
+      !explicitRelated.some((related) => related.slug === item.slug)
   )
   const related = [...explicitRelated, ...sameCategory].slice(0, 3)
+  const extraFaqs = (enhancement.faqs || []).map((item) =>
+    Array.isArray(item) ? { q: item[0], a: item[1] } : item
+  )
 
   return {
     ...service,
+    ...enhancement,
     category: category.title,
     categoryShort: category.shortTitle,
     tone: service.tone || category.tone,
     icon: service.icon || category.icon,
     heroStats: (service.stats || category.stats).map(([value, label]) => ({ value, label })),
     process: category.process,
-    faqs: uniqueFaqs(service.faqs, category.faqs).slice(0, 5),
+    sections: enhancement.sections || [],
+    seoTitle: enhancement.seoTitle || null,
+    seoDescription: enhancement.seoDescription || null,
+    faqs: uniqueFaqs(extraFaqs, [...service.faqs, ...category.faqs]).slice(0, 8),
     related: related.map((item) => item.slug),
   }
 })

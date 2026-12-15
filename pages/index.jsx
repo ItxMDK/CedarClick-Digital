@@ -42,8 +42,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Digital Marketing Agency"
-        description={`Full-service digital marketing agency: ${serviceCount} services across SEO, AEO, GEO, paid media, content, social, web and analytics. Senior-led and worldwide.`}
+        title="Digital Marketing Agency for SEO, AEO & GEO"
+        description={`Full-service digital marketing agency for SEO, AEO, GEO, paid media, content and web. ${serviceCount} services, senior-led delivery, clients worldwide.`}
       />
       <script
         type="application/ld+json"

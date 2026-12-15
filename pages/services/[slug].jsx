@@ -36,8 +36,8 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
   return (
     <>
       <Seo
-        title={`${service.title} Services`}
-        description={service.summary}
+        title={service.seoTitle || `${service.title} Services`}
+        description={service.seoDescription || service.summary}
         type="website"
         image={categoryImage(service.categorySlug).src}
       />
@@ -211,6 +211,52 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
           </div>
         </div>
       </section>
+
+      {service.sections?.length ? (
+        <section className="section border-t border-line bg-cream-soft">
+          <div className="shell">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-4">
+                <Reveal>
+                  <div className="lg:sticky lg:top-28">
+                    <Eyebrow>In more detail</Eyebrow>
+                    <h2 className="display-md mt-4">How {service.title} works in practice.</h2>
+                    <p className="mt-5 text-base leading-relaxed text-muted">
+                      The scope, decisions and limits explained without jargon, so you can judge whether this service fits the problem you need to solve.
+                    </p>
+                  </div>
+                </Reveal>
+              </div>
+              <div className="space-y-6 lg:col-span-8">
+                {service.sections.map((section, index) => (
+                  <Reveal key={section.heading} delay={index * 50}>
+                    <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
+                      <h3 className="font-display text-xl font-semibold leading-snug text-ink sm:text-2xl">
+                        {section.heading}
+                      </h3>
+                      {(section.paragraphs || []).map((paragraph) => (
+                        <p key={paragraph} className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                          {paragraph}
+                        </p>
+                      ))}
+                      {section.list?.length ? (
+                        <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
+                          {section.list.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" aria-hidden="true" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section border-y border-line bg-white">
         <div className="shell">

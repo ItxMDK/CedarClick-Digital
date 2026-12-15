@@ -40,8 +40,8 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Blog & Notes"
-        description="Cedar Click’s marketing blog: the latest search, AI visibility, paid media, content and analytics updates — written by the team doing the work."
+        title="Digital Marketing Blog: SEO, AI Search & Paid Media"
+        description="Cedar Click’s marketing blog: current notes on search, AI visibility, paid media, content and analytics — written by the team doing the work."
         pageType="CollectionPage"
       />
       <script

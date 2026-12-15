@@ -30,6 +30,7 @@ export default function PostDetail({
   bodyLabel = 'In this guide',
   tags = [],
   sources = [],
+  services = [],
 }) {
   const t = getTone(post.tone)
   const headings = post.content.filter((section) => section.heading)
@@ -221,6 +222,34 @@ export default function PostDetail({
                   </p>
                 </div>
               </div>
+
+              {services.length ? (
+                <div className="mt-8 rounded-3xl border border-line bg-white p-6 sm:p-8">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-500">Related services</p>
+                  <h2 className="mt-2 font-display text-xl font-semibold text-ink">Need help applying this?</h2>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                    These are the Cedar Click services that turn the ideas above into a working programme.
+                  </p>
+                  <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                    {services.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="group flex h-full flex-col justify-between gap-3 rounded-2xl border border-line bg-cream-soft p-4 transition-colors hover:border-brand-200"
+                        >
+                          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-500">
+                            {item.meta}
+                          </span>
+                          <span className="flex items-center justify-between gap-2 text-sm font-semibold leading-snug text-ink group-hover:text-brand-700">
+                            {item.label}
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-brand-700" aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </article>
 
             <aside className="lg:col-span-4">

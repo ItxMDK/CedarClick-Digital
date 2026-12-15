@@ -113,7 +113,8 @@ Use this as the starting brief for content and internal links. Validate volumes 
 | global SEO agency / worldwide SEO | `/services/international-seo` | `/global`, `/services/seo` |
 | answer engine optimization agency | `/services/answer-engine-optimization` | `/articles/answer-engine-optimization-guide` |
 | generative engine optimization agency | `/services/generative-engine-optimization` | `/articles/generative-engine-optimization-guide` |
-| local SEO agency / multi-location SEO | `/services/local-seo` | `/articles/local-seo-multi-location-playbook` |
+| local SEO agency | `/services/local-seo` | `/articles/local-seo-multi-location-playbook` |
+| multi-location / multi-city SEO | `/services/multi-location-seo` | `/services/local-seo`, `/articles/local-seo-multi-location-playbook` |
 | ecommerce marketing agency | `/industries/ecommerce` | `/services/ecommerce-marketing`, `/work/ecommerce-paid-and-lifecycle` |
 | SaaS marketing agency | `/industries/saas` | `/services/saas-marketing` |
 | healthcare marketing agency | `/industries/healthcare` | `/services/healthcare-marketing` |
@@ -159,7 +160,7 @@ Live competitor data could not be fetched in this environment. Use the matrix be
 | Dimension | Weight | Cedar Click (current) | Competitor A | Competitor B | Competitor C |
 | --- | --- | --- | --- | --- | --- |
 | Positioning clarity (who, what, for whom) | 10 | Strong: senior-led, honest proof | | | |
-| Service breadth and depth | 10 | 169 services, 12 categories | | | |
+| Service breadth and depth | 10 | 170 services, 12 categories | | | |
 | Content depth and topical authority | 15 | 12 long guides, 8 notes, glossary | | | |
 | Technical SEO and schema | 10 | Canonicals, hreflang, JSON-LD, image sitemap | | | |
 | International / multilingual capability | 10 | Global English; localization scoped | | | |

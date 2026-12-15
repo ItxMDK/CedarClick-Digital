@@ -2,7 +2,7 @@
 
 A production website for **Cedar Click**, a remote-first digital marketing agency. Built on **Next.js (Pages Router)**, React, Tailwind CSS and `next/image` photography.
 
-- **169 services** across 12 categories, each with its own detail page.
+- **170 services** across 12 categories, each with its own detail page.
 - Separate **Blog** (`/blog`) and **Articles** (`/articles`) sections with category and tag archives.
 - **12 industry guides**, **6 engagement models**, **128+ glossary terms**, editorial and legal policies.
 - Real editorial photography, a consistent Lucide icon system, structured data, and an honest proof policy: **no invented clients, testimonials, results or author credentials.**
@@ -98,7 +98,7 @@ The link audit is dependency-free (`scripts/check-links.mjs`) and exits non-zero
 **Services**
 
 - `/services` — Full catalogue with search, category filters and A–Z index
-- `/services/[slug]` — 169 service detail pages
+- `/services/[slug]` — 170 service detail pages
 - `/services/category/[slug]` — 12 category pages
 
 **Industries**
@@ -374,7 +374,7 @@ If the build fails with `--build`, nothing is committed or pushed.
 .
 ├── components/          # Layout, nav, footer, cards, hero, forms, CoverImage, ServiceIcon
 ├── data/                # All structured content, including images.js
-│   └── services/        # 169 service records in per-discipline files
+│   └── services/        # 170 service records in per-discipline files
 ├── lib/                 # Formatting and analytics helpers
 ├── pages/               # Next.js Pages Router routes
 │   ├── services/        # index, [slug], category/[slug]

@@ -16,7 +16,7 @@ export default function AboutPage() {
     <>
       <Seo
         title="About Cedar Click — Digital Marketing Agency"
-        description="Cedar Click is a remote-first digital marketing agency delivering 169 services across SEO, AEO, GEO, paid media, content, social, web and analytics worldwide."
+        description="Cedar Click is a remote-first digital marketing agency delivering SEO, AEO, GEO, paid media, content, social, web and analytics services to businesses worldwide."
         pageType="AboutPage"
       />
 

@@ -14,7 +14,7 @@ export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact Cedar Click"
+        title="Contact Cedar Click — Request a Consultation"
         description="Talk to Cedar Click about SEO, AEO, GEO, paid media, content, social, web or a full growth programme. A senior lead replies within one business day."
         pageType="ContactPage"
       />

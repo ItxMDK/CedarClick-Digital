@@ -130,7 +130,7 @@ const expansions = {
 
 const routes = new Set(routePatterns)
 for (const [pattern, values] of Object.entries(expansions)) {
-  for (const value of values) routes.add(pattern.replace('[slug]', value))
+  for (const value of values) routes.add('/' + pattern.replace('[slug]', value))
 }
 
 // ---------------------------------------------------------------------------
