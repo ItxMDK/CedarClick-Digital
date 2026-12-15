@@ -50,8 +50,8 @@ export default function IndustryPage({ industry, services, related, reading }) {
   return (
     <>
       <Seo
-        title={`${industry.title} Services`}
-        description={industry.description}
+        title={industry.seoTitle || `${industry.title} Agency Services`}
+        description={industry.seoDescription || industry.description}
         image={industryImage(industry.slug).src}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

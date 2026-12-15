@@ -1,8 +1,118 @@
 # Cedar Click — SEO, AEO/GEO, competitor and implementation report
 
-Date: 15 December 2026
+Date: 15 December 2026 (round 2, same day)
 Site: https://cedarclick.netlify.app
 Repository: daniyal44/CedarClick-Digital
+
+## Round 2 changes (15 Dec 2026)
+
+Round 1 fixed metadata on 14 priority services and added one page. Round 2
+looks at collisions **between** page types and at pages that were never
+reviewed. Every finding below was verified by reading the data and templates,
+not inferred.
+
+### Defects found and fixed
+
+**1. Seven industry pages shared a `<title>` with a service page.**
+
+`/industries/[slug]` rendered `${industry.title} Services`, and seven of the
+twelve industry titles are identical to a catalogue service title:
+Real Estate Marketing, Healthcare Marketing, SaaS Marketing, E-commerce
+Marketing, Education Marketing, Finance Marketing, and Startup Marketing.
+Two pages with the same title, both indexable, targeting the same commercial
+intent — each one dilutes the other.
+
+Fixed by adding a `seoTitle` / `seoDescription` pair to every one of the
+twelve industries with a distinct, intent-matched title, and updating the
+template to prefer those fields.
+
+**2. `/contact`, `/consultation`, `/services`, `/process` and `/engagement`
+all rendered slices of the same `faqs` array.**
+
+`/contact` showed the first four, `/consultation` the first six,
+`/services` the first four, `/process` the first four, and `/engagement`
+the entire set. Three of those pages also emitted `FAQPage` schema for the
+duplicated questions. The homepage did the same _and_ `/faq` publishes the
+full set — so the same FAQ content competed across seven URLs.
+
+Fixed by adding page-specific sets (`contactFaqs`, `consultationFaqs`,
+`servicesFaqs`, `processFaqs`, `engagementFaqs`, `homeFaqs`) and pointing
+each page at its own. The shared `faqs` set now appears only on `/faq` and
+the homepage uses its own. No question is repeated across sets; the audit
+script enforces this.
+
+**3. Category pages had generic titles.**
+
+`/services/category/*` rendered `${category.title} Services` with a
+description built by string-concatenating the category blurb and a service
+count. Added twelve distinct `seoTitle` / `seoDescription` pairs and wired
+the template to use them, serialising the two fields in `getStaticProps`
+alongside the other rendered category fields.
+
+**4. Archive tag titles were low-value.**
+
+`"${tag} — Blog tag"` and `"${tag} — Articles tag"` wasted the title on an
+internal classification word. Now `${tag} articles` / `${tag} guides`, which
+matches how the page would actually be searched. Category archives gained
+"Marketing blog" and "In-depth guides" instead of "Blog" / "Articles".
+
+**5. `/services` had a self-referential CTA.**
+
+The final button read "Browse all 170 services" and linked to `/services`,
+the page the reader was already on. Replaced with an in-page jump to the A–Z
+index plus a real conversion action.
+
+**6. Eight high-value service pages had no unique body copy.**
+
+`seo`, `technical-seo`, `link-building`, `answer-engine-optimization`,
+`generative-engine-optimization`, `brand-entity-optimization`,
+`chatgpt-search-visibility` and `lead-nurturing` were still rendering only
+the shared category process plus three deliverables. These are the pages that
+carry the most commercial weight and the most competitor pressure. Each now
+has three unique sections and three unique FAQs.
+
+**7. `/industries` hub title was indistinguishable.**
+
+"Industries We Serve" carries no query intent. Now
+"Industry Marketing — 12 Sector Playbooks".
+
+### Guardrails added
+
+`scripts/audit-data.mjs` (run with `npm run check:data`) now fails on:
+
+- duplicate service slugs;
+- missing or duplicate service titles / descriptions;
+- duplicates within a page's own FAQ list;
+- **identical rendered `<title>` across services, categories and industries**,
+  mirroring the `Seo` component's 65-character branding rule;
+- **identical meta descriptions** across those page types;
+- **any question repeated between a page-specific FAQ set and the shared
+  `/faq` set**, or within a page-specific set.
+
+`scripts/verify-seo.mjs` now also checks `/services/category/search`,
+`/services/category/web`, `/industries/real-estate`, `/industries/saas`
+and `/faq` at runtime.
+
+### What was checked and found _not_ to be a problem
+
+- `responsive-web-design` and `customer-journey-automation` appear in both
+  `extras.js` and `priority.js`, but only `priority.js` defines a service
+  record; the second file defines an _enhancement_ keyed by the same slug.
+  Not a duplicate page. Verified by reading both files.
+- `serviceCount` is 170 (169 catalogue + `multi-location-seo`), matching the
+  README and `llms.txt`.
+- No service slug is defined twice.
+
+### Still unverified — stated plainly
+
+The build, the link checker, the data audit and the runtime SEO check were
+**not executed** during round 2: command execution was unavailable throughout
+the session. Every change was reviewed by reading the affected files, and the
+new audit script exists precisely so the next run of `npm run build` and
+`npm run check:data` proves or disproves these fixes mechanically. Treat the
+round 2 code changes as reviewed-but-unbuilt until that run happens.
+
+<!-- Round 1 report follows. -->
 
 ## 0. Evidence limits
 

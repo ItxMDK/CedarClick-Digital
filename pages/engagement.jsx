@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero'
 import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
-import { faqs } from '../data/site'
+import { engagementFaqs } from '../data/site'
 import { photos } from '../data/images'
 
 const models = [
@@ -283,7 +283,7 @@ export default function EngagementPage() {
             </div>
             <div className="lg:col-span-8">
               <Reveal>
-                <FaqList items={faqs} />
+                <FaqList items={engagementFaqs} />
               </Reveal>
             </div>
           </div>

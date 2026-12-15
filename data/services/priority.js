@@ -32,6 +32,317 @@ export const priorityServices = [
 // Search Console. Each entry adds unique page content, clearer metadata and
 // cross-category internal links without touching the shared catalogue records.
 export const serviceEnhancements = {
+  seo: {
+    seoTitle: 'SEO Services & Search Engine Optimization Agency',
+    seoDescription:
+      'SEO services built on technical foundations, search-intent content and earned authority — measured on qualified organic demand rather than raw sessions.',
+    sections: [
+      {
+        heading: 'What SEO work actually changes',
+        paragraphs: [
+          'Search engine optimization is the practice of making a site easy to crawl, easy to understand and worth ranking for the queries that carry commercial intent. The work divides into three layers that fail independently: technical health, content relevance and authority. A site can have excellent content and still lose to a competitor because a canonical tag points to the wrong URL, or because nobody has ever linked to it.',
+          'That is why our SEO service starts with a diagnosis rather than a task list. We look at what is indexed, what ranks, what converts and where the ceiling is, then decide which layer is actually limiting growth. Fixing the wrong layer is the most common way SEO budgets are wasted.',
+        ],
+      },
+      {
+        heading: 'The three layers we work through',
+        paragraphs: [
+          'Each layer produces different artefacts and has a different time to impact. Knowing which one you are working on tells you what to expect and when.',
+        ],
+        list: [
+          'Technical: crawl budget, indexation, rendering, canonical logic, internal link depth, Core Web Vitals and structured data — usually visible within weeks.',
+          'Relevance: one clear intent per URL, query and intent mapping, heading structure, answer-first openings and internal links between related pages — typically four to twelve weeks.',
+          'Authority: earned links, digital PR, original research and brand mentions that make the site worth citing — compounding over three to twelve months.',
+        ],
+      },
+      {
+        heading: 'How SEO is measured here',
+        paragraphs: [
+          'We agree a baseline before work starts: which queries matter, what currently ranks for them, and which conversions those queries should produce. Reporting then separates branded from non-branded demand, because branded traffic flatters every report and tells you almost nothing about acquisition.',
+          'We do not promise positions. Search engines decide rankings and change their systems regularly. We commit to a documented plan, visible implementation and measurable movement against the agreed baseline — including honest reporting when a page does not move.',
+        ],
+      },
+    ],
+    faqs: [
+      ['What does an SEO engagement actually produce?', 'A written diagnosis, a prioritised query and intent map, implemented technical and on-page changes, and a monthly review tied to an agreed baseline. Not a slide deck of generic recommendations.'],
+      ['How do you separate branded from non-branded results?', 'Every report splits the two. Branded search is cheap and high-converting, so blending it into a headline number flatters the programme and hides whether acquisition is actually improving.'],
+      ['What happens if a priority page does not move?', 'We say so in the monthly review, show the evidence, and explain what we are changing next. Persistent non-performance on a page is treated as a diagnosis failure, not something to wait out.'],
+    ],
+    related: ['technical-seo', 'on-page-seo', 'link-building'],
+  },
+  'technical-seo': {
+    seoTitle: 'Technical SEO Services & Site Audit',
+    seoDescription:
+      'Technical SEO services covering crawling, rendering, indexation, canonical logic, Core Web Vitals and structured data — with developer-ready fixes and verification.',
+    sections: [
+      {
+        heading: 'What technical SEO fixes',
+        paragraphs: [
+          'Technical SEO removes the obstacles between your content and the search index. Most of the problems are invisible to anyone browsing the site: URLs that are blocked in robots.txt, parameters that generate thousands of duplicate variants, JavaScript that renders content only on the client, canonicals pointing at the wrong page, or an internal link structure so deep that important pages are barely reached.',
+          'These issues do not usually crash a site. They quietly cap it. A page that is crawled once a month instead of daily, or that is duplicated across four URL variants, competes with itself and loses to a site with a cleaner structure.',
+        ],
+      },
+      {
+        heading: 'How the audit is run',
+        paragraphs: [
+          'We crawl the site, compare it to what Search Console actually reports, and check rendering separately because the two often disagree. Findings are grouped by page template so one fix improves thousands of URLs rather than one.',
+        ],
+        list: [
+          'Crawl and index: blocked resources, redirect chains, orphan pages, duplicate content, parameter handling.',
+          'Rendering: server-rendered versus client-rendered content, hydration issues, lazy-loaded content missed by crawlers.',
+          'Canonical and pagination logic: self-referencing canonicals, faceted navigation, archive and tag handling.',
+          'Core Web Vitals: LCP, INP and CLS diagnosed at component level, not just reported as failing.',
+          'Structured data: valid, non-spammy markup that matches what is visible on the page.',
+        ],
+      },
+      {
+        heading: 'What you receive',
+        paragraphs: [
+          'A prioritised issue list with evidence, expected impact and effort, written so a developer can act on it without translation. Where we implement, we verify the fix in production and confirm the change survived the next deploy — because a fixed tag that returns after the next release is not fixed.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Do you implement the fixes or just report them?', 'Either. We can ship changes directly, work alongside your developers, or deliver tickets with acceptance criteria and verify the result in production afterwards.'],
+      ['Can you audit a site that has not launched yet?', 'Yes, and it is the cheapest time to do it. Staging audits catch canonical, robots, rendering and redirect problems before they are indexed rather than after.'],
+      ['What access does a technical audit need?', 'Read access to Search Console and analytics where possible, plus a crawl of the live site. Server logs and a staging environment help but are not mandatory.'],
+    ],
+    related: ['seo-audit', 'website-speed-optimization', 'schema-markup'],
+  },
+  'link-building': {
+    seoTitle: 'Link Building Services & Digital PR',
+    seoDescription:
+      'Link building services that earn editorial links through original research, expert commentary and genuinely useful resources — no PBNs, no bought links, no bulk outreach.',
+    sections: [
+      {
+        heading: 'Why links still decide competitive queries',
+        paragraphs: [
+          'Links remain one of the few signals that is hard to fake at scale, which is why competitive commercial queries are still shaped by them. The point is not volume. A single editorial link from a respected publication in your sector is worth more than hundreds of directory listings, and it carries none of the risk.',
+          'This is where most agencies and most competitors differ. Bulk link packages create a profile that looks bought because it is. Recovery from that is expensive: disavowing, outreach to remove, and months of waiting for the profile to normalise.',
+        ],
+      },
+      {
+        heading: 'What we build instead',
+        paragraphs: [
+          'Earned links come from having something worth citing. Our work starts with the asset, then finds the people who would genuinely use it.',
+        ],
+        list: [
+          'Original research and data: survey results, benchmark studies and proprietary datasets that journalists and bloggers cite.',
+          'Expert commentary: named practitioners available for quotes, which earns links from news and trade publications.',
+          'Genuinely useful resources: calculators, templates and definitive guides that solve a specific problem.',
+          'Digital PR campaigns: story-led outreach with a real news hook, not a mass email about a blog post.',
+          'Unlinked mention reclamation: finding where the brand is already named and asking for the citation.',
+        ],
+      },
+      {
+        heading: 'What we will not do',
+        paragraphs: [
+          'We do not buy links, use private blog networks, trade links at scale, post to spam forums or use automated outreach tools that send thousands of identical emails. Those tactics work short-term and cost more long-term than they return. If a competitor appears to be doing it, that is useful intelligence, not a strategy to copy.',
+        ],
+      },
+    ],
+    faqs: [
+      ['How many links will we get?', 'We do not promise a number, because honest link acquisition depends on what is genuinely link-worthy. We commit to a defined campaign, documented outreach and transparent reporting on placements earned rather than pitched.'],
+      ['What makes a link actually valuable?', 'Topical relevance, editorial intent, the page it sits on and whether real people read that page. Domain rating alone is a weak proxy and is easy to game upward with links from sites nobody reads.'],
+      ['Can you remove bad links?', 'We can audit the profile, identify toxic patterns and either pursue removal or disavow where the evidence supports it. Removal by request is slow and often ignored, so prevention matters more.'],
+    ],
+    related: ['digital-pr', 'off-page-seo', 'content-strategy'],
+  },
+  'answer-engine-optimization': {
+    seoTitle: 'Answer Engine Optimization (AEO) Services',
+    seoDescription:
+      'Answer engine optimization services that make pages easy to select as direct answers in featured snippets, People Also Ask, voice search and AI answer surfaces.',
+    sections: [
+      {
+        heading: 'What AEO changes about SEO',
+        paragraphs: [
+          'Answer engine optimization is the work of being chosen as the direct answer rather than the tenth blue link. The surfaces are featured snippets, People Also Ask, voice assistants and the answer panels inside AI search. They reward a different shape of content: a clear question, an immediate answer, then supporting detail.',
+          'The foundations are still SEO — crawlable pages, real expertise, sensible structure. What changes is the emphasis. A page that buries its conclusion in paragraph six is invisible to an answer engine even if it ranks well, because there is nothing clean to extract.',
+        ],
+      },
+      {
+        heading: 'The structure that gets selected',
+        paragraphs: [
+          'Answer selection is largely a formatting and clarity problem once the page already has topical relevance. We work inside existing pages rather than publishing thin new ones for every phrasing.',
+        ],
+        list: [
+          'A question-led heading that matches how people actually ask.',
+          'A direct 40–60 word answer immediately beneath it, before any preamble.',
+          'Supporting detail, evidence and examples underneath for the reader who wants depth.',
+          'Lists, tables and steps where the question implies a process or comparison.',
+          'Accurate structured data that matches the visible content, never markup for content that is not on the page.',
+        ],
+      },
+      {
+        heading: 'An honest limit',
+        paragraphs: [
+          'Nobody can guarantee a featured snippet, a People Also Ask slot or an AI citation. The platforms decide. What we can do is remove the reasons a page would be passed over — unclear answers, missing structure, weak evidence, no named expertise — and then measure whether selection improves across a fixed panel of queries.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Should every question get its own page?', 'No. Publishing a thin page per phrasing creates cannibalisation. Most questions belong inside a strong existing page with a clear answer block near the top.'],
+      ['How is answer visibility tracked?', 'Across a fixed panel of real buyer questions, recorded on a schedule. We note whether the site is selected, which format is used, and which competitor is chosen instead when it is not.'],
+      ['Does AEO work on a brand-new domain?', 'Slowly at first. Answer selection favours pages that already have relevance and evidence. A new domain usually needs SEO foundations and some authority before AEO gains traction.'],
+    ],
+    related: ['featured-snippet-optimization', 'people-also-ask-optimization', 'voice-search-optimization'],
+  },
+  'generative-engine-optimization': {
+    seoTitle: 'Generative Engine Optimization (GEO) Services',
+    seoDescription:
+      'Generative engine optimization services that improve how AI systems describe and cite your brand through entity clarity, verifiable evidence and original research.',
+    sections: [
+      {
+        heading: 'What GEO is and is not',
+        paragraphs: [
+          'Generative engine optimization is the work of making a brand easy to describe accurately and cite confidently inside AI-generated answers. It is not a switch you flip. Models assemble answers from sources they retrieve, weigh and paraphrase, so the practical levers are the clarity and consistency of the public evidence about you.',
+          'That makes GEO closer to reputation and entity management than to traditional on-page optimisation. If three sources describe your business three different ways, an answer engine will either guess or cite a competitor. If your facts are consistent and verifiable, it can quote you with confidence.',
+        ],
+      },
+      {
+        heading: 'The levers that actually move',
+        paragraphs: [
+          'We focus on evidence quality and consistency rather than tricks, because the systems reward exactly that.',
+        ],
+        list: [
+          'Entity consistency: identical company facts, service names, locations and people across your site, profiles and third-party sources.',
+          'Verifiable claims: specific statements with dates, sources and named expertise rather than vague superlatives.',
+          'Original research: data that exists nowhere else is the most citable asset a brand can own.',
+          'Clear definitions: plain-language explanations of what you do and who it is for, structured so they can be quoted without distortion.',
+          'Corroboration: independent mentions and citations that confirm the same facts.',
+        ],
+      },
+      {
+        heading: 'How GEO is measured',
+        paragraphs: [
+          'We build a fixed panel of buyer prompts, record whether the brand appears, check whether the description is accurate, and note which competitor sources are cited. That panel is re-run on a schedule so change is judged on patterns rather than a single screenshot. We do not claim control over any model output, and we say so plainly in reporting.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Which platforms does GEO cover?', 'Google AI Overviews and AI Mode, ChatGPT search, Gemini, Perplexity and Copilot. The levers overlap; the output formats and citation behaviour differ between them.'],
+      ['Why does consistency matter more than volume?', 'Because models resolve facts across sources. Publishing more content with slightly different descriptions of the same business makes you harder to cite accurately, not easier.'],
+      ['What does a GEO programme produce in the first month?', 'A prompt-panel baseline, an entity fact sheet, a list of the sources currently informing answers about you, and the first round of corrections to owned and third-party pages.'],
+    ],
+    related: ['ai-search-visibility', 'brand-entity-optimization', 'ai-citation-optimization'],
+  },
+  'brand-entity-optimization': {
+    seoTitle: 'Brand Entity Optimization Services',
+    seoDescription:
+      'Brand entity optimization services that align how search engines and AI systems identify your company: consistent facts, named people, structured data and third-party corroboration.',
+    sections: [
+      {
+        heading: 'Why entity consistency matters',
+        paragraphs: [
+          'Search engines and AI systems do not just match keywords. They resolve a business to an entity: a specific company with a name, address, services, people and history. When the facts disagree across sources — a different description on LinkedIn, an old address on a directory, a service name that changes between pages — the entity becomes harder to resolve and easier to confuse with a competitor.',
+          'Brand entity optimization is the discipline of making those facts agree. It is unglamorous work with a disproportionate effect on brand search, knowledge panels and AI-generated descriptions.',
+        ],
+      },
+      {
+        heading: 'What we align',
+        paragraphs: [
+          'The work starts with an inventory of every place the business is described, then a canonical fact set that everything else is corrected against.',
+        ],
+        list: [
+          'Canonical facts: legal name, trading name, description, services, locations, contact details and founding information.',
+          'Named people: founder and leadership identities connected to the organisation through structured data and consistent profiles.',
+          'Structured data: Organization markup with stable identifiers, sameAs profiles and service catalogue.',
+          'Third-party profiles: directories, review platforms, trade bodies and partner pages corrected to match.',
+          'Editorial corroboration: content and PR that repeats the same facts in different places.',
+        ],
+      },
+      {
+        heading: 'What can and cannot be promised',
+        paragraphs: [
+          'A knowledge panel is not something anyone can guarantee; Google decides when one appears. What we can do is make the underlying evidence unambiguous, which is the only lever that reliably helps. Accurate, consistent, corroborated facts are also exactly what AI systems need in order to describe a brand correctly.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Does this replace PR?', 'No. Entity work makes the facts consistent; PR creates the independent mentions that corroborate them. They work best together.'],
+      ['What if we have operated under more than one trading name?', 'That is common and fixable. We document the relationship between legal name, former names and current brand, then make each source use the correct one rather than blending them.'],
+      ['Can you fix a competitor being confused with us?', 'Partly. Clearer, better-corroborated facts reduce the chance of confusion. We cannot force a search engine to disambiguate, but consistent evidence is the lever that works.'],
+    ],
+    related: ['entity-seo', 'online-reputation-management', 'generative-engine-optimization'],
+  },
+  'chatgpt-search-visibility': {
+    seoTitle: 'ChatGPT Search Visibility Services',
+    seoDescription:
+      'ChatGPT search visibility services: crawl access decisions, entity consistency, citation-ready content and a repeatable prompt panel to measure how ChatGPT describes your brand.',
+    sections: [
+      {
+        heading: 'How brands appear in ChatGPT search',
+        paragraphs: [
+          'ChatGPT search retrieves live pages, then answers with citations. Whether your brand appears depends on two things: whether the crawler can reach and read your content, and whether your content contains something specific enough to be worth citing. A page that says a service is "transformative" gives a model nothing to quote. A page that explains exactly what happens, in what order, in how long, is quotable.',
+          'The access question comes first and is a genuine business decision. Blocking AI crawlers protects content from being used to train models, but it also removes the brand from those answers. We explain the trade-off rather than assuming an answer.',
+        ],
+      },
+      {
+        heading: 'What the work involves',
+        paragraphs: [
+          'We treat ChatGPT visibility as a content and evidence problem with a measurement layer, not as a technical hack.',
+        ],
+        list: [
+          'Access review: robots directives for OAI-SearchBot, GPTBot and related agents, matched to your stated policy.',
+          'Citation-ready content: specific definitions, processes, timelines and comparison tables a model can lift accurately.',
+          'Entity consistency: the same facts on your site and in the sources ChatGPT retrieves.',
+          'Prompt panel: a fixed set of buyer questions recorded before and after changes so movement is visible.',
+          'Accuracy review: checking whether the description of your business is correct, not just whether it appears.',
+        ],
+      },
+      {
+        heading: 'What we cannot control',
+        paragraphs: [
+          'OpenAI decides what its systems retrieve, how they summarise and which sources they cite. Answers vary between runs and between users. We report patterns across a stable panel and flag factual errors, but we do not promise inclusion, ranking or a particular description.',
+        ],
+      },
+    ],
+    faqs: [
+      ['Should we allow or block GPTBot and OAI-SearchBot?', 'That is your decision and depends on whether you want citation visibility or content protection. Blocking reduces the chance of appearing in answers; allowing exposes content to retrieval. We explain both sides and implement whichever you choose.'],
+      ['How often should ChatGPT visibility be checked?', 'Monthly for an active programme, quarterly for a trend. More frequent checks mostly measure the run-to-run variance of the model rather than real change.'],
+      ['What if ChatGPT describes our business inaccurately?', 'We document the error, identify which retrieved source it likely came from, and correct owned pages and third-party profiles first. We cannot edit the model directly.'],
+    ],
+    related: ['ai-search-visibility', 'generative-engine-optimization', 'ai-brand-mention-monitoring'],
+  },
+  'lead-nurturing': {
+    seoTitle: 'Lead Nurturing Services & Email Nurture Programmes',
+    seoDescription:
+      'Lead nurturing services that turn enquiries into qualified conversations: segmentation, nurture sequences, lead scoring, handoff rules and reporting on pipeline rather than opens.',
+    sections: [
+      {
+        heading: 'Why most leads go cold',
+        paragraphs: [
+          'A lead that is not ready to buy today is not a bad lead. It is a timing problem. Most businesses treat every enquiry as ready now, send one follow-up, then move on — which wastes the majority of the demand they already paid to create. Lead nurturing exists to stay useful until the timing changes.',
+          'The failure is usually structural rather than creative. There is no segmentation, so everyone gets the same sequence. There is no scoring, so sales cannot tell who is ready. There is no handoff rule, so a genuinely hot lead waits three days in a shared inbox.',
+        ],
+      },
+      {
+        heading: 'What a working nurture programme includes',
+        paragraphs: [
+          'We build the logic first, then the messages. Creative that ignores the lifecycle stage is just a newsletter.',
+        ],
+        list: [
+          'Segmentation: by intent, source, company size, lifecycle stage or whatever actually predicts a sale for you.',
+          'Sequence design: content matched to the objection at each stage, with a clear exit rule so people stop receiving irrelevant email.',
+          'Lead scoring: behavioural and firmographic signals combined into a threshold that means something to sales.',
+          'Handoff rules: who is notified, how fast, with what context attached.',
+          'Reporting: qualified conversations and pipeline influenced, not open rates.',
+        ],
+      },
+      {
+        heading: 'How we avoid over-messaging',
+        paragraphs: [
+          'Frequency caps, suppression lists and journey exit rules are designed before launch, not after complaints. A person in three journeys at once is a common and entirely avoidable failure. We map overlap explicitly and set global caps so no contact receives more than an agreed number of messages in a period.',
+        ],
+      },
+    ],
+    faqs: [
+      ['How is nurture measured?', 'Against qualified conversations and pipeline influenced, with cost per qualified lead where the data allows. Open rates are a diagnostic, not an outcome.'],
+      ['How do you prevent over-messaging across overlapping sequences?', 'Frequency caps, suppression lists and journey exit rules are designed before launch. We map overlap explicitly so no contact sits inside several sequences receiving duplicate messages.'],
+      ['Do we need a CRM to run nurture?', 'Not always. Simple sequences work from email and website events. A CRM becomes necessary when sales handoff, lifecycle stages or customer-level reporting are part of the goal.'],
+    ],
+    related: ['email-automation', 'marketing-automation', 'customer-journey-automation'],
+  },
   'multi-location-seo': {
     seoTitle: 'Multi-Location Local SEO Services & Strategy',
     seoDescription:

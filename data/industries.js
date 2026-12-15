@@ -7,6 +7,9 @@ export const industries = [
     tone: 'emerald',
     description:
       'Search, paid lead generation and enquiry follow-up for developers, agencies and brokers working with long consideration cycles.',
+    seoTitle: 'Real Estate Marketing Agency & Lead Generation',
+    seoDescription:
+      'Real estate marketing for developers, agencies and brokers: local search, project and location pages, paid lead generation and CRM follow-up built for long buying cycles.',
     intro:
       'Property buyers research for weeks or months before contacting an agent. The marketing job is to stay visible through that research, capture intent accurately and follow up without overwhelming the buyer.',
     challenges: [
@@ -33,6 +36,9 @@ export const industries = [
     tone: 'sky',
     description:
       'Patient-focused search, service pages, appointment journeys and reputation work for clinics, practices and health brands.',
+    seoTitle: 'Healthcare Marketing Agency for Clinics & Practices',
+    seoDescription:
+      'Healthcare marketing for clinics, practices and health brands: local visibility, patient-friendly service pages, lower-friction booking and an ethical review programme.',
     intro:
       'Healthcare buyers need clarity and trust before they book. Marketing has to respect privacy, advertising rules and the anxiety that often sits behind a search.',
     challenges: [
@@ -59,6 +65,9 @@ export const industries = [
     tone: 'brand',
     description:
       'Positioning, search visibility, content, paid acquisition and lifecycle marketing for B2B and product-led SaaS teams.',
+    seoTitle: 'SaaS Marketing Agency for B2B & Product-Led Teams',
+    seoDescription:
+      'SaaS marketing for B2B and product-led teams: positioning and ICP clarity, comparison and alternative content, paid acquisition and lifecycle reporting on activation.',
     intro:
       'SaaS buyers compare, trial and churn. Marketing has to connect acquisition messaging to activation and retention, not stop at the signup.',
     challenges: [
@@ -85,6 +94,9 @@ export const industries = [
     tone: 'amber',
     description:
       'Acquisition, conversion and retention for online stores, with measurement that accounts for margin and repeat purchase.',
+    seoTitle: 'E-commerce Marketing Agency for Online Stores',
+    seoDescription:
+      'E-commerce marketing for online stores: acquisition, conversion and retention measured on contribution margin and repeat purchase rather than platform ROAS alone.',
     intro:
       'E-commerce growth is not a single ROAS number. It is the balance between acquisition cost, conversion, repeat purchase and contribution margin.',
     challenges: [
@@ -111,6 +123,9 @@ export const industries = [
     tone: 'violet',
     description:
       'Programme visibility, enquiry generation and nurture for schools, universities, course providers and edtech teams.',
+    seoTitle: 'Education Marketing Agency for Course Providers',
+    seoDescription:
+      'Education marketing for schools, universities, course providers and edtech: programme pages that answer practical questions, intake-cycle campaigns and applicant nurture.',
     intro:
       'Education demand follows intake cycles and involves students, parents and advisers. Trust and clear programme information matter more than aggressive promotion.',
     challenges: [
@@ -137,6 +152,9 @@ export const industries = [
     tone: 'emerald',
     description:
       'Trust-led search, content, acquisition and lifecycle marketing for fintech, advisers and financial brands.',
+    seoTitle: 'Finance Marketing Agency for Fintech & Advisers',
+    seoDescription:
+      'Finance marketing for fintech, advisers and financial brands: plain-language explainers, comparison content, compliance-aware creative and trust signals made visible.',
     intro:
       'Financial buyers are cautious. Clear explanations, visible security and compliant communication matter more than clever campaigns.',
     challenges: [
@@ -163,6 +181,9 @@ export const industries = [
     tone: 'coral',
     description:
       'Local search, reviews, social content and direct-booking journeys for restaurants, hotels and hospitality groups.',
+    seoTitle: 'Hospitality Marketing Agency for Hotels & Venues',
+    seoDescription:
+      'Hospitality marketing for hotels, restaurants and groups: accurate local profiles, review and response routines, and direct-booking pages that reduce platform dependency.',
     intro:
       'Hospitality decisions are local, visual and often made on a phone. Maps, reviews, menus and booking friction decide whether attention becomes a visit.',
     challenges: [
@@ -189,6 +210,9 @@ export const industries = [
     tone: 'sky',
     description:
       'Search, thought leadership, content and nurture for law firms, consultancies, accountants and B2B service providers.',
+    seoTitle: 'Professional Services Marketing for B2B Firms',
+    seoDescription:
+      'Professional services marketing for law firms, consultancies, accountants and B2B providers: turning practitioner expertise into published content, clear scope and better-fit enquiries.',
     intro:
       'Professional services buyers choose people and proof. Marketing has to make expertise visible, explain the process and reduce the perceived risk of switching.',
     challenges: [
@@ -215,6 +239,9 @@ export const industries = [
     tone: 'amber',
     description:
       'Technical SEO, product content, distributor support and B2B lead generation for manufacturers and industrial suppliers.',
+    seoTitle: 'Manufacturing Marketing & Technical SEO Agency',
+    seoDescription:
+      'Manufacturing marketing for industrial suppliers: technical SEO, structured specification and product pages that replace PDFs, distributor support and B2B enquiry generation.',
     intro:
       'Manufacturing buyers search for specifications, compatibility and suppliers. Marketing needs technical accuracy and a clear path from specification to enquiry.',
     challenges: [
@@ -241,6 +268,9 @@ export const industries = [
     tone: 'emerald',
     description:
       'Search visibility, storytelling, donor nurture and campaign support for nonprofits and mission-driven organisations.',
+    seoTitle: 'Nonprofit Marketing & Donor Engagement Support',
+    seoDescription:
+      'Nonprofit marketing for mission-driven organisations: search visibility, clear impact storytelling, donor and volunteer nurture, and campaign pages with measurable actions.',
     intro:
       'Nonprofits need reach without wasting limited budgets. Clear storytelling, search visibility and a respectful donor journey matter more than volume.',
     challenges: [
@@ -267,6 +297,9 @@ export const industries = [
     tone: 'sky',
     description:
       'Destination search, content, paid campaigns and booking journeys for travel brands, hotels and tour operators.',
+    seoTitle: 'Travel & Tourism Marketing for Tour Operators',
+    seoDescription:
+      'Travel and tourism marketing for tour operators, hotels and destination brands: destination content, seasonal paid media and mobile booking journeys that reduce OTA reliance.',
     intro:
       'Travel demand is seasonal, visual and heavily researched. Winning requires visibility across inspiration, comparison and booking searches.',
     challenges: [
@@ -293,6 +326,9 @@ export const industries = [
     tone: 'coral',
     description:
       'Focused positioning, channel experiments and early traction work for startups that need evidence before scaling spend.',
+    seoTitle: 'Startup Marketing Agency for Early Traction',
+    seoDescription:
+      'Startup marketing for early-stage teams: positioning tests, focused channel experiments and evidence before you scale spend. Scoped sprints that produce learning, not noise.',
     intro:
       'Early-stage marketing is about learning, not building a twelve-month programme. The goal is to test the riskiest assumption cheaply and decide what deserves investment.',
     challenges: [

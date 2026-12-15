@@ -6,6 +6,9 @@ export const serviceCategories = [
     icon: 'search',
     tone: 'brand',
     tagline: 'Own the answer, not just the ranking.',
+    seoTitle: 'Search & AI Visibility Services — SEO, AEO & GEO',
+    seoDescription:
+      'SEO, local search, answer engine optimization and generative engine optimization run as one visibility programme across Google, Bing and AI answer surfaces.',
     description:
       'SEO, local search, answer engine optimization (AEO) and generative engine optimization (GEO) — built so your brand is found, cited and chosen across Google, Bing, AI assistants and answer engines.',
     stats: [
@@ -32,6 +35,9 @@ export const serviceCategories = [
     icon: 'megaphone',
     tone: 'amber',
     tagline: 'Demand you can turn on.',
+    seoTitle: 'Paid Media & Advertising Services',
+    seoDescription:
+      'Google, Meta, LinkedIn, TikTok, Amazon and programmatic campaigns planned around profit, with clean conversion tracking and structured creative testing.',
     description:
       'Google, Meta, LinkedIn, TikTok, Amazon and programmatic campaigns planned around profit — not impressions. Full-funnel media buying with clean tracking and creative testing built in.',
     stats: [
@@ -58,6 +64,9 @@ export const serviceCategories = [
     icon: 'pen',
     tone: 'coral',
     tagline: 'Words and systems that carry weight.',
+    seoTitle: 'Content & Brand Services',
+    seoDescription:
+      'Strategy-led content, copywriting and brand systems that make a business easier to understand — written for people first, structured for search second.',
     description:
       'Strategy-led content, copywriting and brand systems that make a business easier to understand and harder to forget. Built for humans first, structured for search and AI retrieval second.',
     stats: [
@@ -84,6 +93,9 @@ export const serviceCategories = [
     icon: 'users',
     tone: 'sky',
     tagline: 'Attention that turns into community.',
+    seoTitle: 'Social Media Management Services',
+    seoDescription:
+      'Social strategy, always-on management, creator partnerships and short-form video for brands that want a real audience rather than a filled content grid.',
     description:
       'Social strategy, always-on management, creator partnerships and short-form video for brands that want a real audience — not a content calendar that exists only to fill a grid.',
     stats: [
@@ -110,6 +122,9 @@ export const serviceCategories = [
     icon: 'mail',
     tone: 'violet',
     tagline: 'Revenue from the list you already own.',
+    seoTitle: 'Email & Lifecycle Marketing Services',
+    seoDescription:
+      'Email, SMS, WhatsApp and lifecycle automation that turn one-time buyers into repeat customers, with deliverability and CRM plumbing handled end to end.',
     description:
       'Email, SMS, WhatsApp and lifecycle automation that turn one-time buyers into repeat customers. Strategy, copy, design, deliverability and CRM plumbing handled end to end.',
     stats: [
@@ -136,6 +151,9 @@ export const serviceCategories = [
     icon: 'monitor',
     tone: 'emerald',
     tagline: 'Websites built to convert.',
+    seoTitle: 'Web Design, Development & CRO Services',
+    seoDescription:
+      'Web design, development and conversion optimisation for marketing sites, landing pages and stores — fast, accessible, search-ready and measured on enquiries.',
     description:
       'Web design, development and conversion optimisation for marketing sites, landing pages and e-commerce stores. Fast, accessible, search-ready and measured against enquiries and revenue.',
     stats: [
@@ -162,6 +180,9 @@ export const serviceCategories = [
     icon: 'bot',
     tone: 'brand',
     tagline: 'More output, less busywork.',
+    seoTitle: 'AI Marketing & Automation Services',
+    seoDescription:
+      'Practical AI and automation for marketing teams: content workflows, chat, lead routing, personalisation and reporting, with guardrails and human review.',
     description:
       'Practical AI and automation for marketing teams: content workflows, chat, lead routing, personalisation and reporting. Guardrails, human review and measurable economics — not demos.',
     stats: [
@@ -188,6 +209,9 @@ export const serviceCategories = [
     icon: 'video',
     tone: 'amber',
     tagline: 'Creative that stops the scroll.',
+    seoTitle: 'Video Production & Creative Services',
+    seoDescription:
+      'Video production, motion design, photography and ad creative built for the platform each asset lives on — one idea, cut into every format your channels need.',
     description:
       'Video production, motion design, photography and ad creative designed for the platform it lives on. One strong idea, cut into every format your channels need.',
     stats: [
@@ -214,6 +238,9 @@ export const serviceCategories = [
     icon: 'compass',
     tone: 'sky',
     tagline: 'A clear plan before the spend.',
+    seoTitle: 'Marketing Strategy & Consulting Services',
+    seoDescription:
+      'Marketing audits, growth strategy, positioning and fractional leadership for teams that need a sharper plan before adding another channel or agency.',
     description:
       'Marketing audits, growth strategy, positioning and fractional leadership for teams that need a sharper plan before adding another channel or agency.',
     stats: [
@@ -240,6 +267,9 @@ export const serviceCategories = [
     icon: 'chart',
     tone: 'violet',
     tagline: 'Know what is actually working.',
+    seoTitle: 'Analytics & Measurement Services',
+    seoDescription:
+      'Analytics setup, conversion tracking, dashboards and attribution that answer business questions — fewer vanity charts, more defensible decisions.',
     description:
       'Analytics setup, conversion tracking, dashboards and attribution that answer business questions. Fewer vanity charts, more decisions you can defend on Monday morning.',
     stats: [
@@ -266,6 +296,9 @@ export const serviceCategories = [
     icon: 'star',
     tone: 'coral',
     tagline: 'Trust, built in public.',
+    seoTitle: 'PR, Reputation & Review Management Services',
+    seoDescription:
+      'Public relations, review management, thought leadership and crisis readiness for brands whose reputation is a business asset. Earned coverage, not manufactured praise.',
     description:
       'Public relations, review management, thought leadership and crisis readiness for brands whose reputation is a business asset. Earned coverage and honest reviews, not manufactured praise.',
     stats: [
@@ -292,6 +325,9 @@ export const serviceCategories = [
     icon: 'briefcase',
     tone: 'emerald',
     tagline: 'Playbooks for your market.',
+    seoTitle: 'Industry Marketing Services by Sector',
+    seoDescription:
+      'Marketing programmes tailored to the buying cycle, regulation and search behaviour of specific industries, from real estate and healthcare to SaaS and e-commerce.',
     description:
       'Marketing programmes tailored to the buying cycle, regulation and search behaviour of specific industries — from real estate and healthcare to SaaS, e-commerce and professional services.',
     stats: [

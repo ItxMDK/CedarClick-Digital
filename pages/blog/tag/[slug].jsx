@@ -8,8 +8,8 @@ export default function BlogTagPage({ tag, posts }) {
       eyebrow="Blog tag"
       title={tag}
       description={`Cedar Click blog notes tagged ${tag}. Practical, current reads written for operators who need to make a decision.`}
-      seoTitle={`${tag} — Blog tag`}
-      seoDescription={`Cedar Click blog posts tagged ${tag}. Practical notes on marketing, search and measurement.`}
+      seoTitle={`${tag} articles`}
+      seoDescription={`Cedar Click blog posts tagged ${tag}: practical notes on marketing, search and measurement for operators who need to make a decision.`}
       items={posts}
       basePath="/blog"
       backHref="/blog"

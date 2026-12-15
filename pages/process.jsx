@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero'
 import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
-import { faqs, processSteps } from '../data/site'
+import { processFaqs, processSteps } from '../data/site'
 import { photos } from '../data/images'
 
 const habits = [
@@ -202,7 +202,7 @@ export default function ProcessPage() {
             </div>
             <div className="lg:col-span-8">
               <Reveal>
-                <FaqList items={faqs.slice(0, 4)} />
+                <FaqList items={processFaqs} />
               </Reveal>
             </div>
           </div>

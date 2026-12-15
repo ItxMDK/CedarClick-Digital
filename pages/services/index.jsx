@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { ArrowUpRight, Check, Clock3, Layers, Repeat, Search, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Check, Clock3, Layers, Repeat, Search } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import ServiceCard from '../../components/ServiceCard'
@@ -16,7 +16,7 @@ import {
   services,
   servicesByCategory,
 } from '../../data/services'
-import { faqs, growthPillars, processSteps } from '../../data/site'
+import { growthPillars, processSteps, servicesFaqs } from '../../data/site'
 import { photos } from '../../data/images'
 import { faqNode, itemListNode } from '../../lib/schema'
 
@@ -92,7 +92,7 @@ export default function ServicesPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
-              faqNode(faqs.slice(0, 4)),
+              faqNode(servicesFaqs),
               itemListNode({
                 name: 'Cedar Click service categories',
                 items: serviceCategories.map((category) => ({
@@ -428,10 +428,13 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-8 flex justify-center">
-            <Link href="/services" className="btn btn-outline">
-              Browse all {serviceCount} services
-              <Sparkles aria-hidden="true" />
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#top" className="btn btn-outline">
+              Back to the catalogue A–Z
+            </a>
+            <Link href="/consultation" className="btn btn-primary">
+              Tell us your constraint
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -453,7 +456,7 @@ export default function ServicesPage() {
             </div>
             <div className="lg:col-span-8">
               <Reveal>
-                <FaqList items={faqs.slice(0, 4)} />
+                <FaqList items={servicesFaqs} />
               </Reveal>
             </div>
           </div>

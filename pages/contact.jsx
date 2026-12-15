@@ -6,7 +6,7 @@ import ContactForm from '../components/ContactForm'
 import CoverImage from '../components/CoverImage'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
-import { faqs, site } from '../data/site'
+import { contactFaqs, site } from '../data/site'
 import { photos } from '../data/images'
 import { faqNode } from '../lib/schema'
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@graph': [faqNode(faqs.slice(0, 4))],
+            '@graph': [faqNode(contactFaqs)],
           }),
         }}
       />
@@ -188,7 +188,7 @@ export default function ContactPage() {
             </div>
             <div className="lg:col-span-8">
               <Reveal>
-                <FaqList items={faqs.slice(0, 4)} />
+                <FaqList items={contactFaqs} />
               </Reveal>
             </div>
           </div>

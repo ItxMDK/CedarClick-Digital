@@ -22,8 +22,8 @@ import { glossaryTerms } from '../data/glossary'
 import { homeCollage, postImage } from '../data/images'
 import {
   commitments,
-  faqs,
   growthPillars,
+  homeFaqs,
   principles,
   processSteps,
   stats,
@@ -36,7 +36,6 @@ export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3)
   const latestBlog = blogPosts.slice(0, 3)
   const latestArticles = articles.slice(0, 3)
-  const homeFaqs = faqs.slice(0, 5)
   const homeFaqLd = { '@context': 'https://schema.org', '@graph': [faqNode(homeFaqs)] }
 
   return (

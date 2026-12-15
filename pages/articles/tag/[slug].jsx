@@ -8,8 +8,8 @@ export default function ArticleTagPage({ tag, items }) {
       eyebrow="Article tag"
       title={tag}
       description={`In-depth Cedar Click guides tagged ${tag}. Evergreen resources with sources for further reading.`}
-      seoTitle={`${tag} — Articles tag`}
-      seoDescription={`Cedar Click in-depth articles tagged ${tag}. Practical, sourced marketing guides.`}
+      seoTitle={`${tag} guides`}
+      seoDescription={`Cedar Click in-depth guides tagged ${tag}: sourced, practical marketing resources written to be used rather than skimmed.`}
       items={items}
       basePath="/articles"
       backHref="/articles"

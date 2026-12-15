@@ -8,8 +8,8 @@ export default function BlogCategoryPage({ category, posts }) {
       eyebrow="Blog category"
       title={category}
       description={`Cedar Click blog notes filed under ${category}. Short, current reads on search, AI visibility, paid media, content and measurement.`}
-      seoTitle={`${category} — Blog`}
-      seoDescription={`Cedar Click blog posts about ${category}. Practical notes on search, AI visibility, paid media and measurement.`}
+      seoTitle={`${category} — Marketing blog`}
+      seoDescription={`Cedar Click blog posts about ${category}: current notes on search, AI visibility, paid media and measurement, written by the team doing the work.`}
       items={posts}
       basePath="/blog"
       backHref="/blog"

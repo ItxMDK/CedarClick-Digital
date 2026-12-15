@@ -7,7 +7,7 @@ import CoverImage from '../components/CoverImage'
 import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
-import { faqs, site } from '../data/site'
+import { consultationFaqs, site } from '../data/site'
 import { photos } from '../data/images'
 import { faqNode } from '../lib/schema'
 
@@ -37,7 +37,7 @@ export default function ConsultationPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@graph': [faqNode(faqs.slice(0, 6))],
+            '@graph': [faqNode(consultationFaqs)],
           }),
         }}
       />
@@ -143,7 +143,7 @@ export default function ConsultationPage() {
             </div>
             <div className="lg:col-span-8">
               <Reveal>
-                <FaqList items={faqs.slice(0, 6)} />
+                <FaqList items={consultationFaqs} />
               </Reveal>
             </div>
           </div>

@@ -29,6 +29,11 @@ const priority = [
   '/services/competitor-analysis',
   '/services/responsive-web-design',
   '/services/customer-journey-automation',
+  '/services/category/search',
+  '/services/category/web',
+  '/industries/real-estate',
+  '/industries/saas',
+  '/faq',
   '/articles/local-seo-multi-location-playbook',
   '/blog/google-ai-mode-changed-the-click',
 ]

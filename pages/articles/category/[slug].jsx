@@ -8,8 +8,8 @@ export default function ArticleCategoryPage({ category, items }) {
       eyebrow="Article category"
       title={category}
       description={`In-depth Cedar Click guides filed under ${category}. Evergreen resources written to be used, with sources for further reading.`}
-      seoTitle={`${category} — Articles`}
-      seoDescription={`Cedar Click in-depth articles about ${category}. Practical, sourced guides on digital marketing.`}
+      seoTitle={`${category} — In-depth guides`}
+      seoDescription={`Cedar Click in-depth guides filed under ${category}: evergreen marketing resources with sources, designed to be used rather than skimmed.`}
       items={items}
       basePath="/articles"
       backHref="/articles"

@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "preview": "next start",
     "check:links": "node scripts/check-links.mjs",
-    "check:links:external": "node scripts/check-links.mjs --external"
+    "check:links:external": "node scripts/check-links.mjs --external",
+    "check:data": "node scripts/audit-data.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@plausible-analytics/tracker": "^0.4.7",

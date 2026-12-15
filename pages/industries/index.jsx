@@ -15,7 +15,7 @@ export default function IndustriesPage() {
   return (
     <>
       <Seo
-        title="Industries We Serve"
+        title="Industry Marketing — 12 Sector Playbooks"
         description="Cedar Click works with real estate, healthcare, SaaS, e-commerce, education, finance, hospitality, professional services, manufacturing, nonprofits, travel and startups worldwide."
         pageType="CollectionPage"
       />

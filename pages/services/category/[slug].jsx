@@ -37,8 +37,8 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
   return (
     <>
       <Seo
-        title={`${category.title} Services`}
-        description={`${category.description} Explore ${services.length} ${category.title.toLowerCase()} services from Cedar Click.`}
+        title={category.seoTitle || `${category.title} Services`}
+        description={category.seoDescription || `${category.description} Explore ${services.length} ${category.title.toLowerCase()} services from Cedar Click.`}
         image={categoryImage(category.slug).src}
         pageType="CollectionPage"
       />
@@ -249,6 +249,8 @@ export async function getStaticProps({ params }) {
         shortTitle: category.shortTitle,
         description: category.description,
         tagline: category.tagline,
+        seoTitle: category.seoTitle || null,
+        seoDescription: category.seoDescription || null,
         tone: category.tone,
         icon: category.icon,
         process: category.process,
