@@ -28,6 +28,7 @@ export default function CTASection({
                 <a
                   href={`mailto:${site.email}`}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200"
+                  data-track-location="cta_section"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   {site.email}
@@ -38,7 +39,14 @@ export default function CTASection({
                 <Link
                   href={primary.href}
                   className="btn btn-amber btn-lg"
-                  onClick={() => trackEvent('cta_click', { placement: 'cta_section', label: primary.label })}
+                  data-cta-explicit="true"
+                  onClick={() =>
+                    trackEvent('primary_cta_click', {
+                      placement: 'cta_section',
+                      label: primary.label,
+                      destination: primary.href,
+                    })
+                  }
                 >
                   <span className="flex items-center gap-2">{primary.label}<ArrowUpRight className="h-4 w-4 text-white" aria-hidden="true" /></span>
                 </Link>

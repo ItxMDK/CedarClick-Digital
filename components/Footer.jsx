@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6'
 import Logo from './Logo'
-import { serviceCategories } from '../data/services'
+import { serviceCategories, serviceCount } from '../data/services'
 import { site } from '../data/site'
 
 const socialIcons = { LinkedIn: FaLinkedinIn, Instagram: FaInstagram, 'X (Twitter)': FaXTwitter, YouTube: FaYoutube }
@@ -33,7 +33,7 @@ const columns = [
         label: category.shortTitle,
         href: `/services/category/${category.slug}`,
       })),
-      { label: 'All 100+ services', href: '/services' },
+      { label: `All ${serviceCount} services`, href: '/services' },
     ],
   },
   {
@@ -41,6 +41,7 @@ const columns = [
     links: [
       { label: 'Blog', href: '/blog' },
       { label: 'Articles', href: '/articles' },
+      { label: 'Free resources', href: '/resources' },
       { label: 'A–Z glossary', href: '/glossary' },
       { label: 'Industries', href: '/industries' },
       { label: 'Process', href: '/process' },
@@ -136,7 +137,7 @@ export default function Footer() {
               <Logo light />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-brand-100/65">
-              A full-service digital marketing agency delivering 100+ services — SEO, AEO, GEO, paid media, content, social, web and analytics.
+              A full-service digital marketing agency delivering {serviceCount} services — SEO, AEO, GEO, paid media, content, social, web and analytics.
             </p>
             {site.socials.length ? (
               <div className="mt-6 flex items-center gap-2">
@@ -160,6 +161,7 @@ export default function Footer() {
             <a
               href={`mailto:${site.email}`}
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200"
+              data-track-location="footer"
             >
               {site.email}
             </a>

@@ -15,7 +15,6 @@ import { industryImage } from '../../data/images'
 import { relatedReadingForCategory } from '../../data/related'
 import { getService } from '../../data/services'
 import { site } from '../../data/site'
-import { faqNode } from '../../lib/schema'
 import { tone as getTone } from '../../components/tones'
 
 export default function IndustryPage({ industry, services, related, reading }) {
@@ -43,7 +42,6 @@ export default function IndustryPage({ industry, services, related, reading }) {
         areaServed: 'Worldwide',
         category: 'Digital marketing',
       },
-      faqNode(industry.faqs.map(([q, a]) => ({ q, a }))),
     ],
   }
 

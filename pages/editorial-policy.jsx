@@ -13,6 +13,7 @@ const sections = [
     title: 'Authorship and review',
     blocks: [
       { type: 'p', text: 'Content is published under “Cedar Click Editorial” when it is produced and reviewed by the agency’s editorial team. We do not invent individual author biographies, qualifications or expert personas.' },
+      { type: 'p', text: 'Pages display an author attribution, a publication date and a last-updated or last-reviewed date where applicable. The reviewing editor is responsible for checking factual claims, links, dates and structure before publication and after material updates.' },
       { type: 'p', text: 'Where a piece relies on specialist input, the client or practitioner reviews the relevant facts before publication. That review is described on the page where appropriate.' },
     ],
   },
@@ -60,7 +61,7 @@ export default function EditorialPolicyPage() {
     <LegalPage
       title="Editorial Policy"
       seoTitle="Editorial Policy"
-      updated="7 December 2026"
+      updated="18 December 2026"
       summary="How Cedar Click writes, sources, reviews, dates and corrects its blog, articles and educational content."
       sections={sections}
     />

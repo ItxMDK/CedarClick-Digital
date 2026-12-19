@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight, CircleCheck, Mail } from 'lucide-react'
 import { contactReasons, site } from '../data/site'
@@ -20,89 +20,122 @@ function buildInitialForm(defaultReason) {
   }
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 export default function LeadForm({
   defaultReason,
   showWebsite = false,
   websiteLabel = 'Website',
   messageLabel = 'Tell us about the business goal',
   messagePlaceholder = 'What are you trying to grow, what is getting in the way, and what would a good outcome look like?',
-  submitLabel = 'Prepare enquiry',
-  trackingName = 'enquiry_prepared',
+  submitLabel = 'Send enquiry',
+  submitEvent = 'consultation_submit',
+  formType = 'consultation',
 }) {
   const [form, setForm] = useState(() => buildInitialForm(defaultReason))
   const [errors, setErrors] = useState({})
-  const [prepared, setPrepared] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const [serverError, setServerError] = useState('')
+  const startedAtRef = useRef(Date.now())
+
+  const busy = status === 'submitting'
 
   const update = (field) => (event) => {
     setForm((current) => ({ ...current, [field]: event.target.value }))
     if (errors[field]) setErrors((current) => ({ ...current, [field]: undefined }))
+    if (serverError) setServerError('')
   }
 
   const validate = () => {
     const next = {}
-    if (!form.name.trim()) next.name = 'Please tell us your name.'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) next.email = 'Please enter a valid email address.'
+    if (form.name.trim().length < 2) next.name = 'Please tell us your name.'
+    if (!EMAIL_PATTERN.test(form.email.trim())) next.email = 'Please enter a valid email address.'
     if (showWebsite && !form.website.trim()) next.website = 'Please add the website you would like reviewed.'
     if (form.message.trim().length < 20) next.message = 'A little more detail helps us reply usefully (20+ characters).'
     setErrors(next)
     return Object.keys(next).length === 0
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault()
     if (form.fax) return // Honeypot triggered; do nothing.
+    if (busy) return
     if (!validate()) return
-    setPrepared(true)
-    trackEvent(trackingName, { reason: form.reason })
+
+    setStatus('submitting')
+    setServerError('')
+
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...form,
+          startedAt: startedAtRef.current,
+          formType,
+          page: typeof window !== 'undefined' ? window.location.pathname : '',
+        }),
+      })
+      const data = await response.json().catch(() => ({}))
+
+      if (response.ok && data.ok) {
+        setStatus('success')
+        // Fire only after the server confirms receipt and delivery.
+        trackEvent(submitEvent, { form_type: formType, reason: form.reason })
+        return
+      }
+
+      if (data.errors && typeof data.errors === 'object') {
+        setErrors((current) => ({ ...current, ...data.errors }))
+      }
+      setServerError(
+        data.message ||
+          `We could not send your message. Please try again or email ${site.email} directly.`
+      )
+      setStatus('error')
+    } catch {
+      setServerError(
+        `We could not reach the server. Check your connection and try again, or email ${site.email} directly.`
+      )
+      setStatus('error')
+    }
   }
 
-  const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(
-    `${defaultReason || form.reason} — enquiry`
-  )}&body=${encodeURIComponent(
-    [
-      `Name: ${form.name}`,
-      `Company: ${form.company}`,
-      `Email: ${form.email}`,
-      showWebsite ? `Website: ${form.website}` : null,
-      `Timeline: ${form.timeline}`,
-      `Reason: ${form.reason}`,
-      '',
-      form.message,
-    ]
-      .filter(Boolean)
-      .join('\n')
-  )}`
+  const resetForm = () => {
+    setForm(buildInitialForm(defaultReason))
+    setErrors({})
+    setServerError('')
+    setStatus('idle')
+    startedAtRef.current = Date.now()
+  }
 
-  if (prepared) {
+  if (status === 'success') {
     return (
       <div className="rounded-3xl border border-brand-200 bg-white p-8 sm:p-10" role="status" aria-live="polite">
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
           <CircleCheck className="h-7 w-7" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold text-ink">Your message is ready.</h2>
+        <h2 className="mt-6 font-display text-2xl font-semibold text-ink">Message sent.</h2>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-          This website does not have a server-side form handler configured, so nothing has been sent yet.
-          Click below to send the prepared message from your email app. If that does not work, copy the details and email us directly.
+          Thanks{form.name.trim() ? `, ${form.name.trim().split(' ')[0]}` : ''}. Your enquiry has been delivered to Cedar Click.
+          A senior member of the team will reply within one business day.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href={mailtoHref} className="btn btn-primary">
-            Open email and send
+          <Link href="/" className="btn btn-primary">
+            Back to home
             <ArrowUpRight aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => {
-              setPrepared(false)
-              setForm(buildInitialForm(defaultReason))
-            }}
-          >
-            Edit the message
+          </Link>
+          <button type="button" className="btn btn-outline" onClick={resetForm}>
+            Send another message
           </button>
         </div>
         <p className="mt-5 text-xs text-muted">
-          Or write directly to{' '}
-          <a className="font-semibold text-brand-700 underline underline-offset-4" href={`mailto:${site.email}`}>
+          Need to add something? Email{' '}
+          <a
+            className="font-semibold text-brand-700 underline underline-offset-4"
+            href={`mailto:${site.email}?subject=${encodeURIComponent('Follow-up to website enquiry')}`}
+            data-track-location="lead_form_success"
+          >
             {site.email}
           </a>
           .
@@ -112,7 +145,34 @@ export default function LeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      data-form-type={formType}
+      className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8"
+      aria-busy={busy}
+    >
+      {serverError ? (
+        <div
+          role="alert"
+          className="mb-6 rounded-2xl border border-coral-200 bg-coral-50 p-4 text-sm leading-relaxed text-coral-800"
+        >
+          <p className="font-bold">Your message was not sent.</p>
+          <p className="mt-1">{serverError}</p>
+          <p className="mt-2">
+            You can retry below or email{' '}
+            <a
+              href={`mailto:${site.email}?subject=${encodeURIComponent('Website enquiry')}`}
+              className="font-semibold underline underline-offset-2"
+              data-track-location="lead_form_error"
+            >
+              {site.email}
+            </a>{' '}
+            directly.
+          </p>
+        </div>
+      ) : null}
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-name" className="field-label">
@@ -124,8 +184,11 @@ export default function LeadForm({
             value={form.name}
             onChange={update('name')}
             autoComplete="name"
+            maxLength={120}
+            disabled={busy}
             className={`field ${errors.name ? 'field-error' : ''}`}
             placeholder="Your name"
+            aria-required="true"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'lead-name-error' : undefined}
           />
@@ -143,8 +206,11 @@ export default function LeadForm({
             value={form.email}
             onChange={update('email')}
             autoComplete="email"
+            maxLength={254}
+            disabled={busy}
             className={`field ${errors.email ? 'field-error' : ''}`}
             placeholder="you@company.com"
+            aria-required="true"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'lead-email-error' : undefined}
           />
@@ -161,6 +227,8 @@ export default function LeadForm({
             value={form.company}
             onChange={update('company')}
             autoComplete="organization"
+            maxLength={120}
+            disabled={busy}
             className="field"
             placeholder="Company or project name"
           />
@@ -177,48 +245,36 @@ export default function LeadForm({
               type="url"
               value={form.website}
               onChange={update('website')}
+              maxLength={300}
+              disabled={busy}
               className={`field ${errors.website ? 'field-error' : ''}`}
               placeholder="https://example.com"
+              aria-required="true"
               aria-invalid={Boolean(errors.website)}
               aria-describedby={errors.website ? 'lead-website-error' : undefined}
             />
             {errors.website ? <p id="lead-website-error" className="error-text">{errors.website}</p> : null}
           </div>
-        ) : (
-          <div>
-            <label htmlFor="lead-timeline" className="field-label">
-              Timeline
-            </label>
-            <select id="lead-timeline" name="timeline" value={form.timeline} onChange={update('timeline')} className="field">
-              {timelines.map((timeline) => (
-                <option key={timeline} value={timeline}>
-                  {timeline}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
-
-        {showWebsite ? (
-          <div>
-            <label htmlFor="lead-timeline" className="field-label">
-              Timeline
-            </label>
-            <select id="lead-timeline" name="timeline" value={form.timeline} onChange={update('timeline')} className="field">
-              {timelines.map((timeline) => (
-                <option key={timeline} value={timeline}>
-                  {timeline}
-                </option>
-              ))}
-            </select>
-          </div>
         ) : null}
+
+        <div>
+          <label htmlFor="lead-timeline" className="field-label">
+            Timeline
+          </label>
+          <select id="lead-timeline" name="timeline" value={form.timeline} onChange={update('timeline')} disabled={busy} className="field">
+            {timelines.map((timeline) => (
+              <option key={timeline} value={timeline}>
+                {timeline}
+              </option>
+            ))}
+          </select>
+        </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="lead-reason" className="field-label">
             What do you need help with?
           </label>
-          <select id="lead-reason" name="reason" value={form.reason} onChange={update('reason')} className="field">
+          <select id="lead-reason" name="reason" value={form.reason} onChange={update('reason')} disabled={busy} className="field">
             {contactReasons.map((reason) => (
               <option key={reason} value={reason}>
                 {reason}
@@ -237,8 +293,11 @@ export default function LeadForm({
             rows={5}
             value={form.message}
             onChange={update('message')}
+            maxLength={5000}
+            disabled={busy}
             className={`field resize-none ${errors.message ? 'field-error' : ''}`}
             placeholder={messagePlaceholder}
+            aria-required="true"
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'lead-message-error' : 'lead-message-hint'}
           />
@@ -246,7 +305,7 @@ export default function LeadForm({
             <p id="lead-message-error" className="error-text">{errors.message}</p>
           ) : (
             <p id="lead-message-hint" className="mt-2 text-xs text-muted">
-              No formal brief needed. A few sentences is plenty.
+              No formal brief needed. A few sentences is plenty. {form.message.length}/5000
             </p>
           )}
         </div>
@@ -260,14 +319,14 @@ export default function LeadForm({
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-xs leading-relaxed text-muted">
-          This form prepares an email in your own email app. No data is sent to a server. By sending it you agree to our{' '}
+          Your details are sent securely to Cedar Click and used only to respond to this enquiry. We never sell or share them. By submitting you agree to our{' '}
           <Link href="/privacy" className="font-semibold text-brand-700 underline underline-offset-2">
             privacy policy
           </Link>
-          . We never share your details.
+          .
         </p>
-        <button type="submit" className="btn btn-primary btn-lg shrink-0">
-          {submitLabel}
+        <button type="submit" className="btn btn-primary btn-lg shrink-0" disabled={busy}>
+          {busy ? 'Sending…' : submitLabel}
           <ArrowUpRight aria-hidden="true" />
         </button>
       </div>
@@ -275,7 +334,11 @@ export default function LeadForm({
       <div className="mt-6 flex items-center gap-2 border-t border-line pt-4 text-xs text-muted">
         <Mail className="h-3.5 w-3.5" aria-hidden="true" />
         Prefer email? Reach us at{' '}
-        <a href={`mailto:${site.email}`} className="font-semibold text-brand-700 hover:underline">
+        <a
+          href={`mailto:${site.email}`}
+          className="font-semibold text-brand-700 hover:underline"
+          data-track-location="lead_form_footer"
+        >
           {site.email}
         </a>
       </div>

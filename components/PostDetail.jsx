@@ -5,6 +5,7 @@ import Seo from './Seo'
 import PostCard from './PostCard'
 import CoverImage from './CoverImage'
 import CTASection from './CTASection'
+import RelatedReading from './RelatedReading'
 import { Avatar, Breadcrumbs, Reveal, SectionHeading } from './ui'
 import { formatDate } from '../lib/format'
 import { site } from '../data/site'
@@ -31,6 +32,7 @@ export default function PostDetail({
   tags = [],
   sources = [],
   services = [],
+  postResources = [],
 }) {
   const t = getTone(post.tone)
   const headings = post.content.filter((section) => section.heading)
@@ -45,13 +47,23 @@ export default function PostDetail({
         '@id': `${shareUrl}#article`,
         headline: post.title,
         description: post.excerpt,
-        image: [postImage(post.slug).src],
+        image: [
+          postImage(post.slug).src.startsWith('http')
+            ? postImage(post.slug).src
+            : `${site.url}${postImage(post.slug).src}`,
+        ],
         datePublished: post.date,
         dateModified: post.updated || post.date,
+        inLanguage: 'en',
         author: {
           '@type': 'Organization',
           name: post.author,
           url: `${site.url}/authors/cedar-click`,
+        },
+        reviewedBy: {
+          '@type': 'Organization',
+          '@id': ORG_ID,
+          name: `${site.name} editorial team`,
         },
         publisher: { '@id': ORG_ID },
         isPartOf: { '@id': WEBSITE_ID },
@@ -59,10 +71,6 @@ export default function PostDetail({
         articleSection: post.category,
         ...(tags.length ? { keywords: tags.join(', ') } : {}),
         ...(sources.length ? { citation: sources.map((source) => source.href) } : {}),
-        speakable: {
-          '@type': 'SpeakableSpecification',
-          cssSelector: ['h1', '.prose-article'],
-        },
       },
       breadcrumbNode([
         { name: 'Home', url: '/' },
@@ -210,7 +218,8 @@ export default function PostDetail({
                   <p className="mt-1 font-display text-lg font-semibold text-ink">{post.author}</p>
                   <p className="text-xs text-muted">{post.authorRole}, {site.name}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
-                    Written and reviewed by the Cedar Click editorial team. Read more about{' '}
+                    Written and reviewed by the Cedar Click editorial team · Published {formatDate(post.date)}
+                    {post.updated && post.updated !== post.date ? ` · Updated ${formatDate(post.updated)}` : ''}. Read more about{' '}
                     <Link href="/authors/cedar-click" className="font-semibold text-brand-700 underline underline-offset-2">
                       our editorial process
                     </Link>
@@ -248,6 +257,16 @@ export default function PostDetail({
                       </li>
                     ))}
                   </ul>
+                </div>
+              ) : null}
+
+              {postResources.length ? (
+                <div className="mt-8">
+                  <RelatedReading
+                    title="Resources to use with this guide"
+                    description="Original checklists, templates and frameworks from Cedar Click."
+                    links={postResources}
+                  />
                 </div>
               ) : null}
             </article>

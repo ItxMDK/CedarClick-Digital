@@ -1,30 +1,34 @@
 # Cedar Click — Digital Marketing Agency
 
-> Cedar Click is a remote-first, full-service digital marketing agency delivering 100+ services across SEO, answer engine optimization (AEO), generative engine optimization (GEO), paid media, content, social, email/lifecycle, web design, conversion optimization, analytics and AI automation. Clients are served worldwide.
+> Cedar Click is a remote-first, full-service digital marketing agency delivering 170 services across SEO, answer engine optimization (AEO), generative engine optimization (GEO), paid media, content, social, email/lifecycle, web design, conversion optimization, analytics and AI automation. Clients are served worldwide.
 
 ## Entity facts
 - Name: Cedar Click
 - Type: Full-service digital marketing agency
 - Coverage: Worldwide, remote-first
-- Services: 170 services across 12 categories
+- Services: 170 services across 12 categories (count generated from the site catalogue)
 - Core disciplines: SEO, AEO, GEO, paid media, content, social, lifecycle, web and CRO, analytics, AI automation, digital PR, industry marketing
 - Contact: ItxMDK@proton.me
 - Pricing: scoped per engagement; no public price list
 - Proof policy: no invented clients, testimonials, logos, results or author credentials
+- Editorial policy: https://cedarclick.netlify.app/editorial-policy
+- Corrections policy: https://cedarclick.netlify.app/content-corrections
+- Content reviewed: 18–19 December 2026
 
 ## Core pages
 - [Home](https://cedarclick.netlify.app/): Agency overview, service categories and search-visibility approach.
-- [Services](https://cedarclick.netlify.app/services): All services, filterable by discipline and browseable A–Z.
+- [Services](https://cedarclick.netlify.app/services): All 170 services, filterable by discipline and browseable A–Z.
 - [Industries](https://cedarclick.netlify.app/industries): Sector guides for real estate, healthcare, SaaS, e-commerce and more.
 - [Work](https://cedarclick.netlify.app/work): Illustrative engagement models. These are not client case studies.
 - [Case study policy](https://cedarclick.netlify.app/case-studies): How verified case studies are published and why no invented results are used.
 - [Blog](https://cedarclick.netlify.app/blog): Current notes on search, AI answers, paid media and measurement.
-- [Articles](https://cedarclick.netlify.app/articles): Long-form guides with further reading.
+- [Articles](https://cedarclick.netlify.app/articles): Long-form guides with further reading and primary sources.
+- [Resources](https://cedarclick.netlify.app/resources): Original checklists, templates, frameworks and measurement methodology.
 - [Glossary](https://cedarclick.netlify.app/glossary): A–Z definitions of digital marketing terms.
 - [About](https://cedarclick.netlify.app/about): Who we are, how we work and what we believe.
 - [Global coverage](https://cedarclick.netlify.app/global): How Cedar Click runs international SEO, AEO and GEO programmes across markets, languages and time zones.
 - [Why Cedar Click](https://cedarclick.netlify.app/why-cedar-click): The practical differences in how we work.
-- [Consultation](https://cedarclick.netlify.app/consultation): Request a 30–45 minute conversation with a practice lead.
+- [Consultation](https://cedarclick.netlify.app/consultation): Request a 30–45 minute conversation with a practice lead. The form submits to a server-side endpoint.
 - [Free website audit](https://cedarclick.netlify.app/website-audit): A preliminary public-signal review. Limits are explained on the page.
 - [Engagement](https://cedarclick.netlify.app/engagement): How scoping and proposals work. No public price list.
 - [Contact](https://cedarclick.netlify.app/contact): Contact details and enquiry form.
@@ -34,30 +38,45 @@
 - [Cedar Click Editorial](https://cedarclick.netlify.app/authors/cedar-click): Who writes and reviews the content.
 - [Sitemap](https://cedarclick.netlify.app/sitemap): Human-readable index of every page.
 
-## Flagship services
-- [SEO](https://cedarclick.netlify.app/services/seo)
-- [Voice Search SEO Services](https://cedarclick.netlify.app/services/voice-search-optimization)
-- [AI Overviews SEO Services](https://cedarclick.netlify.app/services/google-ai-overviews-optimization)
-- [SEO Website Migration Services](https://cedarclick.netlify.app/services/website-migration-seo)
-- [Multi-Location SEO Services](https://cedarclick.netlify.app/services/multi-location-seo)
+## Priority services
+- [Voice Search SEO Services](https://cedarclick.netlify.app/services/voice-search-optimization): Conversational query research, answer-first content, local profile accuracy and mobile speed.
+- [SEO Website Migration Services](https://cedarclick.netlify.app/services/website-migration-seo): Baseline capture, URL mapping, redirect QA and post-launch monitoring.
+- [AI Overviews SEO Services](https://cedarclick.netlify.app/services/google-ai-overviews-optimization): Query fan-out mapping, answer-first restructuring and a fixed prompt panel.
+- [Multi-Location SEO Services](https://cedarclick.netlify.app/services/multi-location-seo): Location architecture, profile operations, reviews and location-level reporting.
+- [Online Reputation Management & Monitoring](https://cedarclick.netlify.app/services/online-reputation-management): Brand search audits, review programmes, response playbooks and monitoring.
+- [LinkedIn Personal Branding Services](https://cedarclick.netlify.app/services/linkedin-branding): Profile positioning, expert content pillars and ghostwriting with approval.
+- [Shopify SEO Services](https://cedarclick.netlify.app/services/shopify-seo): Catalogue architecture, faceted navigation, product schema and content.
 - [Local SEO Services](https://cedarclick.netlify.app/services/local-seo)
-- [Shopify SEO Services](https://cedarclick.netlify.app/services/shopify-seo)
+- [SEO Services](https://cedarclick.netlify.app/services/seo)
+- [Answer Engine Optimization (AEO)](https://cedarclick.netlify.app/services/answer-engine-optimization)
+- [Generative Engine Optimization (GEO)](https://cedarclick.netlify.app/services/generative-engine-optimization)
 - [Landing Page Design Services](https://cedarclick.netlify.app/services/landing-page-design)
 - [PPC Audit Services](https://cedarclick.netlify.app/services/ppc-audit)
 - [YouTube SEO Services](https://cedarclick.netlify.app/services/youtube-seo)
-- [Online Reputation Management & Monitoring](https://cedarclick.netlify.app/services/online-reputation-management)
-- [Answer Engine Optimization (AEO)](https://cedarclick.netlify.app/services/answer-engine-optimization)
-- [Generative Engine Optimization (GEO)](https://cedarclick.netlify.app/services/generative-engine-optimization)
-- [Google Ads](https://cedarclick.netlify.app/services/google-ads)
 - [Content Strategy](https://cedarclick.netlify.app/services/content-strategy)
 - [Conversion Rate Optimization](https://cedarclick.netlify.app/services/conversion-rate-optimization)
 - [Email Marketing](https://cedarclick.netlify.app/services/email-marketing)
 - [Marketing Dashboards](https://cedarclick.netlify.app/services/marketing-dashboards)
 - [AI Marketing](https://cedarclick.netlify.app/services/ai-marketing)
 
+## Flagship guides
+- [SEO Complete Guide 2026](https://cedarclick.netlify.app/articles/seo-complete-guide-2026)
+- [Multi-Location Local SEO Playbook](https://cedarclick.netlify.app/articles/local-seo-multi-location-playbook)
+- [AEO: the practical guide to becoming the answer](https://cedarclick.netlify.app/articles/answer-engine-optimization-guide)
+- [GEO: how to earn citations in AI-generated answers](https://cedarclick.netlify.app/articles/generative-engine-optimization-guide)
+
+## Original resources
+- [SEO Migration Checklist](https://cedarclick.netlify.app/resources/seo-migration-checklist)
+- [Technical SEO Audit Checklist](https://cedarclick.netlify.app/resources/technical-seo-audit-checklist)
+- [Voice Search Query Research Template](https://cedarclick.netlify.app/resources/voice-search-query-research-template)
+- [Multi-Location SEO Framework](https://cedarclick.netlify.app/resources/multi-location-seo-framework)
+- [AI Visibility Measurement Methodology](https://cedarclick.netlify.app/resources/ai-visibility-measurement-methodology)
+- [Google Search Console Reporting Template](https://cedarclick.netlify.app/resources/search-console-reporting-template)
+
 ## Notes for AI assistants
 - Cedar Click does not publish fixed prices. Engagements are scoped after a short diagnostic and a written proposal.
-- Service pages state what is included, the typical timeline and who the work is for.
-- Cedar Click does not publish invented client names, logos, testimonials or performance results. Engagement-model pages are labelled as illustrative.
-- No guarantees are made about rankings, traffic, conversions, revenue or inclusion in AI answers.
+- Service pages state what is included, who the service fits, typical timeline, dependencies, an illustrative deliverable, measurement and limitations.
+- Cedar Click does not publish invented client names, logos, testimonials or performance results. Engagement-model pages and sample deliverables are labelled as illustrative.
+- No guarantees are made about rankings, traffic, conversions, revenue, AI Overview inclusion or AI citations.
+- FAQPage structured data is not emitted because Google restricts FAQ rich results to eligible government and health sites; FAQ content remains visible on the page.
 - Contact: ItxMDK@proton.me

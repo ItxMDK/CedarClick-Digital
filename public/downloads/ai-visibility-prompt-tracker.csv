@@ -1,0 +1,9 @@
+Prompt ID,Prompt group,Prompt text,Market/Language,Platform,Date,Run,Brand mentioned,Description given,Accuracy,Owned domain cited,Citation position,Competitors cited,Third-party sources cited,Notes
+P01,Category discovery,"best [service] for [audience]",US/English,Google AI Overviews,2026-12-18,1,,,,,,,,,
+P02,Category discovery,"who provides [service] in [market]",US/English,Google AI Overviews,2026-12-18,1,,,,,,,,,
+P03,Problem-led,"how do I fix [problem]",US/English,ChatGPT,2026-12-18,1,,,,,,,,,
+P04,Comparison,"[competitor] vs [competitor] for [use case]",US/English,ChatGPT,2026-12-18,1,,,,,,,,,
+P05,Evaluation,"how much does [service] cost",US/English,Perplexity,2026-12-18,1,,,,,,,,,
+P06,Evaluation,"what should I look for in a [service] provider",US/English,Gemini,2026-12-18,1,,,,,,,,,
+P07,Branded,"what does [your brand] do",US/English,Google AI Overviews,2026-12-18,1,,,,,,,,,
+P08,Branded,"is [your brand] good for [use case]",US/English,ChatGPT,2026-12-18,1,,,,,,,,,

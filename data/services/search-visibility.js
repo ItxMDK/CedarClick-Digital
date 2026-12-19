@@ -271,7 +271,7 @@ export const searchVisibilityServices = [
       ['Visibility tracking', 'A fixed query panel recording AI overview presence where available.'],
     ],
     faqs: [
-      ['Is this different from SEO?', 'It builds on SEO foundations but focuses on being selected inside a generated summary.'],
+      ['Does this replace technical SEO?', 'It builds on SEO foundations but focuses on being selected inside a generated summary.'],
       ['Can you force an AI overview?', 'No. Google controls the feature and its sources.'],
     ],
   }),

@@ -11,6 +11,7 @@ import { formatDate } from '../../lib/format'
 import { postImage, photos } from '../../data/images'
 import { itemListNode } from '../../lib/schema'
 import { articleCategories, articles } from '../../data/articles'
+import { glossaryTerms } from '../../data/glossary'
 import { site } from '../../data/site'
 import { allTagsFor, tagsFor } from '../../data/taxonomy'
 import { tone as getTone } from '../../components/tones'
@@ -229,14 +230,19 @@ export default function ArticlesPage() {
                   <SectionHeading
                     eyebrow="Reference"
                     title="Every term, from A to Z."
-                    description="A living glossary of 100+ digital marketing terms — search, paid media, analytics, content, lifecycle and AI. Written in plain language and linked to the relevant service."
+                    description={`A living glossary of ${glossaryTerms.length} digital marketing terms — search, paid media, analytics, content, lifecycle and AI. Written in plain language and linked to the relevant service.`}
                   />
                 </div>
-                <div className="lg:col-span-4 lg:text-right">
-                  <Link href="/glossary" className="btn btn-primary">
-                    Open the glossary
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
+                <div className="lg:col-span-4">
+                  <div className="flex flex-col gap-3 lg:items-end">
+                    <Link href="/glossary" className="btn btn-primary">
+                      Open the glossary
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                    <Link href="/resources" className="btn btn-outline">
+                      Free checklists &amp; templates
+                    </Link>
+                  </div>
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted lg:justify-end">
                     <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
                     Updated regularly

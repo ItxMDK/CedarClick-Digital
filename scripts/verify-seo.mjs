@@ -36,6 +36,16 @@ const priority = [
   '/faq',
   '/articles/local-seo-multi-location-playbook',
   '/blog/google-ai-mode-changed-the-click',
+  '/resources',
+  '/resources/seo-migration-checklist',
+  '/resources/technical-seo-audit-checklist',
+  '/resources/voice-search-query-research-template',
+  '/resources/multi-location-seo-framework',
+  '/resources/ai-visibility-measurement-methodology',
+  '/resources/search-console-reporting-template',
+  '/about',
+  '/authors/cedar-click',
+  '/dashboard',
 ]
 
 const decode = (value) =>
@@ -83,7 +93,11 @@ for (const path of priority) {
   const expectedCanonical = `https://cedarclick.netlify.app${path === '/' ? '' : path}`
   if (canonical !== expectedCanonical) issues.push(`canonical ${canonical}`)
   if (h1s !== 1) issues.push(`${h1s} h1 tags`)
-  if (robots.includes('noindex')) issues.push('unexpected noindex')
+  if (path === '/dashboard') {
+    if (!robots.includes('noindex')) issues.push('dashboard must be noindex')
+  } else if (robots.includes('noindex')) {
+    issues.push('unexpected noindex')
+  }
   if (!ldValid) issues.push('invalid JSON-LD')
   if (seenTitles.has(title)) issues.push(`duplicate title with ${seenTitles.get(title)}`)
   if (seenDescriptions.has(description)) issues.push(`duplicate description with ${seenDescriptions.get(description)}`)
@@ -122,15 +136,25 @@ for (const path of [
   '/services/google-ai-overviews-optimization',
   '/services/website-migration-seo',
   '/services/multi-location-seo',
+  '/resources',
+  '/resources/seo-migration-checklist',
 ]) {
-  if (!sitemapBundle.includes(`/services/${path.split('/').pop()}`)) {
+  if (!sitemapBundle.includes(path)) {
     failures += 1
     console.log(`✗ sitemap missing ${path}`)
   }
 }
+if (sitemapBundle.includes('/dashboard')) {
+  failures += 1
+  console.log('✗ sitemap must not include /dashboard')
+}
 if (!robots.includes('Sitemap: https://cedarclick.netlify.app/sitemap.xml')) {
   failures += 1
   console.log('✗ robots.txt sitemap declaration missing')
+}
+if (!robots.includes('Disallow: /dashboard')) {
+  failures += 1
+  console.log('✗ robots.txt should disallow /dashboard')
 }
 console.log(`\n${failures ? `${failures} issue(s) found` : 'All priority URLs valid'}`)
 process.exitCode = failures ? 1 : 0

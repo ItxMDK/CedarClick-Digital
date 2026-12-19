@@ -44,6 +44,7 @@ const sections = [
     title: 'Transparency',
     blocks: [
       { type: 'p', text: 'Material corrections are noted on the page. We do not silently rewrite an article to hide a significant error.' },
+      { type: 'p', text: 'Corrections are dated and describe what changed. Where a correction affects a service page’s scope, timeline or limitations, the page’s last-reviewed date is updated as well.' },
       { type: 'p', text: 'We will not remove accurate criticism, negative but factual information or a legitimate source simply because it is inconvenient.' },
     ],
   },
@@ -61,7 +62,7 @@ export default function ContentCorrectionsPage() {
     <LegalPage
       title="Content Correction Policy"
       seoTitle="Content Correction Policy"
-      updated="7 December 2026"
+      updated="18 December 2026"
       summary="How to report a factual error or outdated claim, how we review it and how corrections are recorded."
       sections={sections}
     />

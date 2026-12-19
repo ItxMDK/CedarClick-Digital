@@ -29,24 +29,19 @@ import {
   stats,
 } from '../data/site'
 import { industries as industryGuides } from '../data/industries'
-import { faqNode } from '../lib/schema'
+import { trackEvent } from '../lib/analytics'
 import { tone as getTone } from '../components/tones'
 
 export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3)
   const latestBlog = blogPosts.slice(0, 3)
   const latestArticles = articles.slice(0, 3)
-  const homeFaqLd = { '@context': 'https://schema.org', '@graph': [faqNode(homeFaqs)] }
 
   return (
     <>
       <Seo
         title="Digital Marketing Agency for SEO, AEO & GEO"
         description={`Full-service digital marketing agency for SEO, AEO, GEO, paid media, content and web. ${serviceCount} services, senior-led delivery, clients worldwide.`}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqLd) }}
       />
 
       {/* Hero */}
@@ -80,16 +75,28 @@ export default function Home() {
               </h1>
 
               <p className="lede mt-6 max-w-xl">
-                Cedar Click is a full-service digital marketing agency delivering 100+ services across search, paid media, content, social, web and analytics. We build growth programmes measured on pipeline and revenue — not on how busy the month looked. Local businesses, e-commerce stores, SaaS teams and professional practices all welcome.
+                Cedar Click is a full-service digital marketing agency delivering {serviceCount} services across search, paid media, content, social, web and analytics. We build growth programmes measured on pipeline and revenue — not on how busy the month looked. Local businesses, e-commerce stores, SaaS teams and professional practices all welcome.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link href="/consultation" className="btn btn-primary btn-lg">
+                <Link
+                  href="/consultation"
+                  className="btn btn-primary btn-lg"
+                  data-cta-explicit="true"
+                  data-track-location="home_hero"
+                  onClick={() =>
+                    trackEvent('primary_cta_click', {
+                      placement: 'home_hero',
+                      label: 'Request a consultation',
+                      destination: '/consultation',
+                    })
+                  }
+                >
                   Request a consultation
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
                 <Link href="/services" className="btn btn-outline btn-lg">
-                  Explore 100+ services
+                  Explore all {serviceCount} services
                 </Link>
               </div>
 
@@ -475,6 +482,9 @@ export default function Home() {
                     </Link>
                     <Link href="/articles/digital-marketing-a-to-z" className="btn btn-outline">
                       Read the A–Z guide
+                    </Link>
+                    <Link href="/resources" className="btn btn-outline">
+                      Free checklists &amp; templates
                     </Link>
                   </div>
                 </div>

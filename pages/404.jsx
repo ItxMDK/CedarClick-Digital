@@ -4,7 +4,7 @@ import Seo from '../components/Seo'
 
 const links = [
   { href: '/', label: 'Home', description: 'Back to the beginning', icon: House },
-  { href: '/services', label: 'Services', description: '100+ growth services', icon: Layers },
+  { href: '/services', label: 'Services', description: 'Explore every service', icon: Layers },
   { href: '/work', label: 'Our work', description: 'Outcomes, not just screens', icon: ArrowRight },
   { href: '/contact', label: 'Contact', description: 'Start a conversation', icon: Mail },
 ]

@@ -34,6 +34,10 @@ const sections = [
       },
       {
         type: 'p',
+        text: 'When you submit a consultation, contact or website-audit form, the details are sent over HTTPS to our own server-side endpoint, validated, and delivered to our team by email through a transactional email provider. The form includes a hidden anti-spam field and we do not use the submitted message for marketing.',
+      },
+      {
+        type: 'p',
         text: 'We do not knowingly collect information from children under 16, and we do not buy or scrape personal contact lists.',
       },
     ],
@@ -81,6 +85,7 @@ const sections = [
       {
         type: 'list',
         items: [
+          'Transactional email providers that deliver website enquiry notifications to our team on our behalf.',
           'Service providers that help us operate the website, email and accounting systems, under appropriate processing terms.',
           'Professional advisers such as accountants or lawyers, where required.',
           'Authorities or other parties where we are legally required to disclose information.',
@@ -195,7 +200,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       seoTitle="Privacy Policy"
-      updated="4 December 2026"
+      updated="18 December 2026"
       summary="What we collect, why we collect it, how long we keep it and the controls you have. Written to be read, not skipped."
       sections={sections}
     />

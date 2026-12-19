@@ -8,7 +8,6 @@ import { Eyebrow, Reveal } from '../components/ui'
 import { faqs, site } from '../data/site'
 import { getService } from '../data/services'
 import { photos } from '../data/images'
-import { faqNode } from '../lib/schema'
 
 const seo = getService('seo')
 const aeo = getService('answer-engine-optimization')
@@ -56,29 +55,11 @@ const groups = [
 ]
 
 export default function FaqPage() {
-  const seen = new Set()
-  const allFaqs = groups
-    .flatMap((group) => group.items)
-    .filter((item) => {
-      if (seen.has(item.q)) return false
-      seen.add(item.q)
-      return true
-    })
-
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [faqNode(allFaqs)],
-  }
-
   return (
     <>
       <Seo
         title="Digital Marketing Agency FAQ"
         description="Answers to common questions about working with Cedar Click: services, pricing approach, timelines, ownership, reporting, AI and search visibility."
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <PageHero

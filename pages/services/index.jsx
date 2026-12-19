@@ -18,7 +18,8 @@ import {
 } from '../../data/services'
 import { growthPillars, processSteps, servicesFaqs } from '../../data/site'
 import { photos } from '../../data/images'
-import { faqNode, itemListNode } from '../../lib/schema'
+import { itemListNode } from '../../lib/schema'
+import { trackEvent } from '../../lib/analytics'
 
 const models = [
   {
@@ -82,7 +83,7 @@ export default function ServicesPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Services — SEO, AEO, GEO & Paid"
+        title="SEO, AEO & GEO Digital Marketing Services"
         description={`Explore ${serviceCount} digital marketing services from Cedar Click: SEO, AEO, GEO, paid media, content, social, email, web, analytics and more. No public price list — every engagement is scoped around the outcome.`}
         pageType="CollectionPage"
       />
@@ -92,9 +93,8 @@ export default function ServicesPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@graph': [
-              faqNode(servicesFaqs),
               itemListNode({
-                name: 'Cedar Click service categories',
+                name: `Cedar Click service categories — ${serviceCount} services`,
                 items: serviceCategories.map((category) => ({
                   name: category.title,
                   url: `/services/category/${category.slug}`,
@@ -113,7 +113,19 @@ export default function ServicesPage() {
         image={photos.marketing}
         actions={
           <>
-            <Link href="/consultation" className="btn btn-primary">
+            <Link
+              href="/consultation"
+              className="btn btn-primary"
+              data-cta-explicit="true"
+              data-track-location="services_hero"
+              onClick={() =>
+                trackEvent('primary_cta_click', {
+                  placement: 'services_hero',
+                  label: 'Request a consultation',
+                  destination: '/consultation',
+                })
+              }
+            >
               Request a consultation
               <ArrowUpRight aria-hidden="true" />
             </Link>
@@ -203,7 +215,7 @@ export default function ServicesPage() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search 100+ services — e.g. local SEO, TikTok, email…"
+                placeholder={`Search ${serviceCount} services — e.g. local SEO, TikTok, email…`}
                 className="field pl-11"
               />
             </div>
@@ -305,7 +317,7 @@ export default function ServicesPage() {
             <SectionHeading
               eyebrow="A–Z index"
               title="Every service, alphabetically."
-              description="A complete directory for when you know the capability but not the category. All 100+ services, from AI marketing to YouTube ads — plus every channel in between."
+              description={`A complete directory for when you know the capability but not the category. All ${serviceCount} services, from AI marketing to YouTube ads — plus every channel in between.`}
               action={<ArrowLink href="/glossary">Marketing A–Z glossary</ArrowLink>}
             />
           </Reveal>

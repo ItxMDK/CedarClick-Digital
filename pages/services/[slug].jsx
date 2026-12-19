@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check, Clock3, Sparkles, Users } from 'lucide-react'
+import { ArrowUpRight, Check, Clock3, ExternalLink, Sparkles, Users } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
@@ -12,8 +12,11 @@ import CTASection from '../../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { categoryImage } from '../../data/images'
 import { relatedReadingForCategory } from '../../data/related'
+import { resourceLinks, resourcesForService } from '../../data/resources'
 import { industries } from '../../data/industries'
-import { faqNode, serviceNode } from '../../lib/schema'
+import { serviceNode } from '../../lib/schema'
+import { trackEvent } from '../../lib/analytics'
+import { formatDate } from '../../lib/format'
 import {
   getRelatedServices,
   getService,
@@ -21,17 +24,21 @@ import {
 } from '../../data/services'
 import { tone as getTone } from '../../components/tones'
 
-export default function ServiceDetail({ service, related, servingIndustries, reading }) {
+export default function ServiceDetail({ service, related, servingIndustries, reading, resourceReading = [] }) {
   const t = getTone(service.tone)
   const categoryHref = `/services/category/${service.categorySlug}`
 
+  // FAQPage markup is intentionally not emitted: Google restricts FAQ rich
+  // results to eligible government and health sites, so on this site it is
+  // unnecessary markup. The FAQ content remains visible and crawlable.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       serviceNode({ service, url: `/services/${service.slug}` }),
-      faqNode(service.faqs),
     ],
   }
+
+  const resourceReadingLinks = resourceReading
 
   return (
     <>
@@ -63,7 +70,20 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
         ]}
         actions={
           <>
-            <Link href="/consultation" className="btn btn-primary">
+            <Link
+              href="/consultation"
+              className="btn btn-primary"
+              data-cta-explicit="true"
+              data-track-location="service_hero"
+              onClick={() =>
+                trackEvent('primary_cta_click', {
+                  placement: 'service_hero',
+                  label: 'Request a consultation',
+                  destination: '/consultation',
+                  service: service.slug,
+                })
+              }
+            >
               Request a consultation
               <ArrowUpRight aria-hidden="true" />
             </Link>
@@ -137,7 +157,11 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
               ]}
               note={
                 <>
-                  Reviewed by the Cedar Click editorial team ·{' '}
+                  {service.lastReviewed ? (
+                    <>Reviewed by the Cedar Click editorial team · Last reviewed {formatDate(service.lastReviewed)} · </>
+                  ) : (
+                    <>Reviewed by the Cedar Click editorial team · </>
+                  )}
                   <Link href="/editorial-policy" className="font-semibold text-brand-700 underline underline-offset-2">
                     editorial standards
                   </Link>
@@ -337,16 +361,49 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
         </div>
       </section>
 
-      {reading.length || servingIndustries.length ? (
+      {reading.length || servingIndustries.length || resourceReadingLinks.length || service.sources?.length ? (
         <section className="section border-t border-line bg-cream">
-          <div className="shell">
+          <div className="shell space-y-8">
             <RelatedReading
               title={`Guides for ${service.categoryShort}`}
               description="Deeper reading on the discipline behind this service."
               links={reading}
             />
+            {resourceReadingLinks.length ? (
+              <RelatedReading
+                title={`Templates and checklists for ${service.title}`}
+                description="Original Cedar Click resources you can download and use with this service."
+                links={resourceReadingLinks}
+              />
+            ) : null}
+            {service.sources?.length ? (
+              <div className="rounded-4xl border border-line bg-white p-6 sm:p-8">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-500">Primary sources</p>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
+                  Official references behind this service.
+                </h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {service.sources.map((source) => (
+                    <li key={source.href}>
+                      <a
+                        href={source.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="group flex items-start gap-2 text-sm font-semibold leading-snug text-ink-soft transition-colors hover:text-brand-700"
+                      >
+                        <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-400" aria-hidden="true" />
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs leading-relaxed text-muted">
+                  External links are provided for verification. Platform documentation changes; check the source for current guidance.
+                </p>
+              </div>
+            ) : null}
             {servingIndustries.length ? (
-              <div className="mt-8 flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
                   Sectors this serves
                 </span>
@@ -387,9 +444,12 @@ export default function ServiceDetail({ service, related, servingIndustries, rea
 
       <CTASection
         eyebrow={service.title}
-        title={`Ready to talk ${service.title}?`}
-        description="Tell us where you are today and what needs to change. We will reply with a clear view of the next step."
-        primary={{ label: 'Request a consultation', href: '/consultation' }}
+        title={service.cta?.title || `Ready to talk ${service.title}?`}
+        description={
+          service.cta?.description ||
+          'Tell us where you are today and what needs to change. We will reply with a clear view of the next step.'
+        }
+        primary={{ label: service.cta?.label || 'Request a consultation', href: '/consultation' }}
         secondary={{ label: 'Read the latest articles', href: '/articles' }}
       />
     </>
@@ -412,13 +472,16 @@ export async function getStaticProps({ params }) {
     .filter((item) => item.categorySlug === service.categorySlug && item.slug !== service.slug)
     .slice(0, 3)
 
-  // Computed on the server so article, blog and industry data never ship in
-  // the page's client bundle.
+  // Computed on the server so article, blog, resource and industry data never
+  // ship in the page's client bundle.
   const reading = relatedReadingForCategory(service.categorySlug, 4)
   const servingIndustries = industries
     .filter((industry) => industry.serviceSlugs.includes(service.slug))
     .map(({ slug, shortTitle }) => ({ slug, shortTitle }))
     .slice(0, 6)
+  const serviceResources = resourcesForService(service.slug).map(
+    ({ slug, title, format, readTime }) => ({ slug, title, format, readTime })
+  )
 
   return {
     props: {
@@ -426,6 +489,7 @@ export async function getStaticProps({ params }) {
       related: related.length ? related : fallback,
       servingIndustries,
       reading,
+      resourceReading: resourceLinks(serviceResources),
     },
   }
 }

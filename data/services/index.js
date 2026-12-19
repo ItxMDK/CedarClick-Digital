@@ -81,9 +81,15 @@ export const services = annotated.map((service) => {
     icon: service.icon || category.icon,
     heroStats: (service.stats || category.stats).map(([value, label]) => ({ value, label })),
     process: category.process,
+    deliverables: (enhancement.deliverables || service.deliverables || []).map((item) =>
+      Array.isArray(item) ? { title: item[0], description: item[1] } : item
+    ),
     sections: enhancement.sections || [],
     seoTitle: enhancement.seoTitle || null,
     seoDescription: enhancement.seoDescription || null,
+    sources: enhancement.sources || [],
+    lastReviewed: enhancement.lastReviewed || null,
+    cta: enhancement.cta || null,
     faqs: uniqueFaqs(extraFaqs, [...service.faqs, ...category.faqs]).slice(0, 8),
     related: related.map((item) => item.slug),
   }

@@ -13,7 +13,8 @@
     "check:links": "node scripts/check-links.mjs",
     "check:links:external": "node scripts/check-links.mjs --external",
     "check:data": "node scripts/audit-data.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "gsc:report": "node scripts/gsc-report.mjs"
   },
   "dependencies": {
     "@plausible-analytics/tracker": "^0.4.7",

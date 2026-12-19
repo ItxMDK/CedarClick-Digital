@@ -95,6 +95,7 @@ const blogSlugs = slugsFrom('data/blog.js')
 const articleSlugs = slugsFrom('data/articles.js')
 const roleSlugs = slugsFrom('data/roles.js')
 const serviceCategorySlugs = slugsFrom('data/services/categories.js')
+const resourceSlugs = slugsFrom('data/resources.js', { pattern: /^    slug: '([^']+)'/gm })
 
 function categoriesFrom(relative) {
   const values = [...read(relative).matchAll(/^    category: '([^']+)'/gm)].map((match) => match[1])
@@ -126,6 +127,7 @@ const expansions = {
   'articles/tag/[slug]': tagsFrom('data/taxonomy.js', 'articleTagMap'),
   'careers/[slug]': roleSlugs,
   'insights/[slug]': [],
+  'resources/[slug]': resourceSlugs,
 }
 
 const routes = new Set(routePatterns)
@@ -137,7 +139,7 @@ for (const [pattern, values] of Object.entries(expansions)) {
 // Internal link extraction
 // ---------------------------------------------------------------------------
 
-const ASSET_PATTERN = /^(\/_next\/|\/images\/|\/favicon|\/vite\.svg|\/apple-touch|\/site\.webmanifest|\/robots\.txt|\/sitemap\.xml$|\/llms\.txt)/
+const ASSET_PATTERN = /^(\/_next\/|\/images\/|\/downloads\/|\/favicon|\/vite\.svg|\/apple-touch|\/site\.webmanifest|\/robots\.txt|\/sitemap\.xml$|\/llms\.txt)/
 const publicDir = path.join(root, 'public')
 
 const internal = []

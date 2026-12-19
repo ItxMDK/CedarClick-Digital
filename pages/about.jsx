@@ -8,7 +8,7 @@ import CTASection from '../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading, Stat } from '../components/ui'
 import ServiceIcon from '../components/ServiceIcon'
 import { photos } from '../data/images'
-import { practices, principles, stats, values } from '../data/site'
+import { practices, principles, site, stats, values } from '../data/site'
 import { tone as getTone } from '../components/tones'
 
 export default function AboutPage() {
@@ -214,6 +214,67 @@ export default function AboutPage() {
                 </Reveal>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-line bg-cream">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <Reveal>
+                <Eyebrow>Facts &amp; standards</Eyebrow>
+                <h2 className="display-md mt-4">How to verify who we are and what we publish.</h2>
+                <p className="lede mt-5">
+                  We do not publish invented team biographies, client logos, testimonials or performance claims. The facts below describe how the agency is organised, how our content is reviewed and how to contact us.
+                </p>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-7">
+              <Reveal delay={80}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-3xl border border-line bg-white p-6">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Entity</p>
+                    <dl className="mt-3 space-y-2 text-sm">
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Name</dt><dd className="font-semibold text-ink">{site.legalName}</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Model</dt><dd className="font-semibold text-ink">Remote-first, independent</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Coverage</dt><dd className="font-semibold text-ink">Worldwide</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Services</dt><dd className="font-semibold text-ink">{stats[0].value} across 12 categories</dd></div>
+                    </dl>
+                  </div>
+                  <div className="rounded-3xl border border-line bg-white p-6">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Contact</p>
+                    <dl className="mt-3 space-y-2 text-sm">
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Email</dt><dd className="font-semibold text-ink"><a href={`mailto:${site.email}`} className="underline underline-offset-2 hover:text-brand-700" data-track-location="about_page">{site.email}</a></dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Reply time</dt><dd className="font-semibold text-ink">1 business day</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Hours</dt><dd className="font-semibold text-ink">Across time zones</dd></div>
+                      <div className="flex justify-between gap-3"><dt className="text-muted">Phone</dt><dd className="font-semibold text-ink">Email first</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <Link href="/authors/cedar-click" className="group rounded-3xl border border-line bg-white p-5 transition-colors hover:border-brand-200">
+                    <span className="block text-sm font-bold text-ink group-hover:text-brand-700">Author &amp; editorial process</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">Who writes and reviews content, how AI is used and how sources are checked.</span>
+                  </Link>
+                  <Link href="/editorial-policy" className="group rounded-3xl border border-line bg-white p-5 transition-colors hover:border-brand-200">
+                    <span className="block text-sm font-bold text-ink group-hover:text-brand-700">Editorial policy</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">Authorship, sources, dating, independence and commercial disclosure.</span>
+                  </Link>
+                  <Link href="/content-corrections" className="group rounded-3xl border border-line bg-white p-5 transition-colors hover:border-brand-200">
+                    <span className="block text-sm font-bold text-ink group-hover:text-brand-700">Correction policy</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">How to report an error and how corrections are recorded.</span>
+                  </Link>
+                  <Link href="/case-studies" className="group rounded-3xl border border-line bg-white p-5 transition-colors hover:border-brand-200">
+                    <span className="block text-sm font-bold text-ink group-hover:text-brand-700">Case-study standards</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">Why no invented results are published and what verified proof requires.</span>
+                  </Link>
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-muted">
+                  Last reviewed by the Cedar Click editorial team on 18 December 2026. Name, coverage and service count are generated from the site’s own data; service pages state scope, timeline and limitations.
+                </p>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

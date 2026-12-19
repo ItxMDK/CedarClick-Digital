@@ -1,0 +1,18 @@
+Metric,Definition,This period,Previous period,Change,Data source,Notes
+Total organic clicks,Clicks from Google Search, , , ,Search Console Performance,All queries
+Non-branded clicks,Clicks excluding brand regex, , , ,Search Console Performance,Brand regex: [brand terms]
+Branded clicks,Clicks matching brand regex, , , ,Search Console Performance,
+Total impressions,Impressions in Google Search, , , ,Search Console Performance,All queries
+Non-branded impressions,Impressions excluding brand regex, , , ,Search Console Performance,
+Average CTR,Clicks / impressions, , , ,Calculated,Do not use as a success metric alone
+Average position,Blended average position, , , ,Search Console Performance,Diagnostic only
+Indexed pages,Pages reported indexed, , , ,Search Console Pages report,
+Not indexed pages with issues,Pages with actionable exclusion reasons, , , ,Search Console Pages report,List top reasons below
+Priority organic conversions,Conversions from organic landing pages, , , ,Analytics / CRM,Unavailable if not connected
+Sitemap submitted URLs,URLs submitted in sitemap, , , ,Search Console Sitemaps,
+Sitemap indexed URLs,URLs indexed from sitemap, , , ,Search Console Sitemaps,
+Core Web Vitals poor URLs,Mobile URLs failing CWV, , , ,Search Console CWV report,"Unavailable if not in export"
+AI Overview impressions,Impressions with AI Overview filter, , , ,Search Console (if available),"Often unavailable via API; do not estimate"
+Device mobile clicks,Clicks on mobile, , , ,Search Console Performance,
+Device desktop clicks,Clicks on desktop, , , ,Search Console Performance,
+Device tablet clicks,Clicks on tablet, , , ,Search Console Performance,

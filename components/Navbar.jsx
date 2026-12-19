@@ -4,8 +4,9 @@ import { useRouter } from 'next/router'
 import { ArrowUpRight, ChevronDown, Menu, X, Mail, Phone, Sparkles } from 'lucide-react'
 import Logo from './Logo'
 import ServiceIcon from './ServiceIcon'
-import { featuredServices, serviceCategories, servicesByCategory } from '../data/services'
+import { featuredServices, serviceCategories, serviceCount, servicesByCategory } from '../data/services'
 import { navLinks, site } from '../data/site'
+import { trackEvent } from '../lib/analytics'
 import { tone } from './tones'
 
 function isPathActive(pathname, href) {
@@ -157,7 +158,7 @@ export default function Navbar() {
 
                         <div className="mt-2 flex items-center justify-between gap-4 rounded-2xl px-4 py-2">
                           <p className="text-xs font-semibold text-muted">
-                            Over 100 services. One accountable team.
+                            {serviceCount} services. One accountable team.
                           </p>
                           <Link
                             href="/services"
@@ -185,7 +186,19 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <Link href="/consultation" className="btn btn-primary btn-sm">
+            <Link
+              href="/consultation"
+              className="btn btn-primary btn-sm"
+              data-cta-explicit="true"
+              data-track-location="navbar"
+              onClick={() =>
+                trackEvent('primary_cta_click', {
+                  placement: 'navbar',
+                  label: 'Book a call',
+                  destination: '/consultation',
+                })
+              }
+            >
               Book a call
               <ArrowUpRight aria-hidden="true" />
             </Link>

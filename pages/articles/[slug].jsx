@@ -2,8 +2,9 @@ import PostDetail from '../../components/PostDetail'
 import { articles, getArticle } from '../../data/articles'
 import { articleSources, tagsFor } from '../../data/taxonomy'
 import { servicesForPost } from '../../data/related'
+import { resourceLinks, resourcesForPost } from '../../data/resources'
 
-export default function ArticlePage({ post, related }) {
+export default function ArticlePage({ post, related, postResources }) {
   return (
     <PostDetail
       post={post}
@@ -15,6 +16,7 @@ export default function ArticlePage({ post, related }) {
       tags={tagsFor('articles', post.slug)}
       sources={articleSources[post.slug] || []}
       services={servicesForPost(post.slug)}
+      postResources={postResources}
     />
   )
 }
@@ -35,6 +37,7 @@ export async function getStaticProps({ params }) {
   )
   const rest = articles.filter((item) => item.slug !== post.slug)
   const related = [...sameCategory, ...rest].slice(0, 3)
+  const postResources = resourceLinks(resourcesForPost(post.slug))
 
-  return { props: { post, related } }
+  return { props: { post, related, postResources } }
 }

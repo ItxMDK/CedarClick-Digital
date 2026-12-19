@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /dashboard
 
 # AI and answer-engine crawlers are welcome: citation visibility matters.
 User-agent: GPTBot

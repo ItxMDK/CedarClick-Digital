@@ -13,12 +13,11 @@ import { Eyebrow, Reveal, SectionHeading } from '../../../components/ui'
 import { categoryImage } from '../../../data/images'
 import { relatedReadingForCategory } from '../../../data/related'
 import { getCategory, serviceCategories, servicesByCategory } from '../../../data/services'
-import { faqNode, itemListNode } from '../../../lib/schema'
+import { itemListNode } from '../../../lib/schema'
 import { tone as getTone } from '../../../components/tones'
 
 export default function ServiceCategoryPage({ category, services, otherCategories, reading }) {
   const t = getTone(category.tone)
-  const faqs = category.faqs.map(([q, a]) => ({ q, a }))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -30,7 +29,6 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
           url: `/services/${service.slug}`,
         })),
       }),
-      faqNode(faqs),
     ],
   }
 

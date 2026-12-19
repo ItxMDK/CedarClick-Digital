@@ -1,0 +1,13 @@
+Query,Question type,Intent class,Audience,Source,Existing target URL,Answer format,Priority,Status,Owner
+"where is the nearest [service] open on Saturday",where,Transactional,Local customer,Sales call,,Local block with hours and location,High,To brief,
+"how much does [service] cost",price,Commercial,Ready buyer,Search Console,/services/example-service,40-60 word paragraph + pricing approach,High,To brief,
+"how do I choose a [service] provider",how,Comparison,Evaluating buyer,Sales call,,Numbered criteria list,High,To brief,
+"what is [service]",what,Informational,Early researcher,People Also Ask,/articles/guide,Definition paragraph,Medium,To brief,
+"does [service] work for small businesses",which,Problem-solving,Small business owner,Support ticket,,Direct answer + example,Medium,To brief,
+"[service] vs [alternative]",which,Comparison,Evaluating buyer,Autocomplete,/articles/comparison,Comparison table,Medium,To brief,
+"how long does [service] take",how,Informational,Buyer with deadline,Enquiry form,,Direct answer with timeline,Medium,To brief,
+"can I [do thing] myself",how,Problem-solving,DIY searcher,Search Console,/articles/guide,Direct answer + when to get help,Low,To brief,
+"[service] near me",where,Transactional,Local customer,Google Business Profile,/services/example-service,Local landing section,High,To brief,
+"is [brand] good for [use case]",which,Commercial,Brand-aware buyer,Brand review,/services/example-service,Specific proof and fit statement,Medium,To brief,
+"what questions should I ask a [service] provider",what,Comparison,Evaluating buyer,Sales call,/resources/template,Checklist,Medium,To brief,
+"how do I fix [problem]",how,Problem-solving,Troubleshooting customer,Support ticket,/articles/guide,Numbered steps,Low,To brief,

@@ -303,12 +303,12 @@ export const blogPosts = [
   },
   {
     slug: '100-services-is-a-diagnostic',
-    title: '100+ services is not a menu. It is a diagnostic.',
+    title: '170 services is not a menu. It is a diagnostic.',
     excerpt:
       'A large service catalogue can be a confusing brochure or a useful map. The difference is whether the first conversation starts with a channel or a problem.',
     category: 'Agency',
     date: '2026-10-20',
-    updated: '2026-10-20',
+    updated: '2026-12-19',
     readTime: '4 min read',
     author: 'Cedar Click Editorial',
     authorRole: 'Editorial team',
@@ -317,7 +317,7 @@ export const blogPosts = [
     content: [
       {
         paragraphs: [
-          'Cedar Click lists more than one hundred services. That number can look like a menu designed to sell something to everyone. It is not how we use it.',
+          'Cedar Click lists 170 services across 12 categories. That number can look like a menu designed to sell something to everyone. It is not how we use it.',
           'The catalogue exists because business problems rarely arrive in neat channel-shaped boxes. A lead-quality problem might be positioning, landing page friction, tracking, sales follow-up or all four.',
         ],
       },

@@ -185,13 +185,13 @@ export const articles = [
   },
   {
     slug: 'seo-complete-guide-2026',
-    title: 'SEO in 2026: the complete, honest guide',
+    title: 'SEO Complete Guide 2026: A Practical Playbook',
     excerpt:
-      'Technical foundations, intent, content architecture, authority and measurement — a practical end-to-end guide for teams that want durable organic demand.',
+      'SEO in 2026 means combining technical health, search-intent content, earned authority and measurement of non-branded demand. A practical end-to-end guide.',
     category: 'SEO',
     date: '2026-11-24',
-    updated: '2026-11-24',
-    readTime: '12 min read',
+    updated: '2026-12-18',
+    readTime: '14 min read',
     author: 'Cedar Click Editorial',
     authorRole: 'Editorial team',
     tone: 'brand',
@@ -200,7 +200,14 @@ export const articles = [
       {
         paragraphs: [
           'SEO is not dead, but the version many teams learned is. Rankings still matter. The difference is that the results page now contains answers, shortlists and AI summaries, so winning a position is only part of winning attention.',
-          'This guide covers the five layers that decide organic performance in 2026: technical health, intent, content, authority and measurement.',
+          'This guide covers the five layers that decide organic performance in 2026: technical health, intent, content, authority and measurement. Each section explains what to check, what to change and how to tell whether it worked.',
+        ],
+      },
+      {
+        heading: 'What is SEO in 2026?',
+        paragraphs: [
+          'SEO (search engine optimization) is the practice of making a website easy for search engines to crawl, understand and rank for the queries that matter to a business. In 2026 it also includes being clear enough to be selected in direct answers, featured snippets and AI-generated summaries. The durable levers are the same: technical accessibility, matching content to search intent, credible evidence and earned authority.',
+          'The difference is that visibility is no longer just a position number. A page can rank well and still lose the click to an AI summary, or be cited as a source without receiving a visit. Teams that measure qualified demand rather than raw sessions make better decisions about what to publish next.',
         ],
       },
       {
@@ -238,9 +245,42 @@ export const articles = [
         ],
       },
       {
+        heading: 'The 2026 SEO checklist',
+        paragraphs: [
+          'Use this as a working order of operations rather than a list of tactics to try at once.',
+        ],
+        list: [
+          'Confirm pages are crawlable, indexable and render their main content in the HTML.',
+          'Fix duplicate or competing URLs with clear canonical, redirect and parameter rules.',
+          'Match each important page to one primary search intent and one job.',
+          'Add answer-first intros, question-led headings and specific evidence to pages that already have impressions.',
+          'Strengthen internal links between related guides, services and resources.',
+          'Earn editorial mentions through original data, useful tools and expert commentary.',
+          'Measure non-branded clicks, qualified conversions and answer visibility — not just blended sessions.',
+        ],
+      },
+      {
         heading: 'Where to start',
         paragraphs: [
           'Audit before you publish. Fix the technical and intent problems on pages that already have equity, then build new clusters where demand exists and you can credibly compete. SEO compounds slowly and then suddenly; the teams that win are the ones still measuring and refining in month seven.',
+        ],
+      },
+      {
+        heading: 'How long does SEO take?',
+        paragraphs: [
+          'Technical fixes can show results in days to weeks once pages are recrawled. Content and internal-link improvements often take four to twelve weeks to settle into rankings. Authority and competitive commercial terms usually compound over three to twelve months, depending on competition and the site’s starting point. Anyone promising a fixed timeline for a specific ranking is guessing.',
+        ],
+      },
+      {
+        heading: 'Do you need a separate strategy for AI search?',
+        paragraphs: [
+          'Not a separate one. AI answers and AI Overviews draw on pages search engines already index and rank, so crawlability, relevance and authority remain the foundation. What changes is the emphasis on clear definitions, verifiable claims, named authorship, dates and coverage of related sub-questions. Treat answer and AI visibility as an extension of sound SEO, not a replacement for it.',
+        ],
+      },
+      {
+        heading: 'How should SEO be measured?',
+        paragraphs: [
+          'Start with a baseline that separates branded from non-branded demand. Track non-branded clicks and impressions, landing-page quality, average position as a diagnostic, and the conversions or pipeline that organic sessions produce. Add answer visibility on a fixed set of questions where relevant. Report what changed, explain the likely cause and state clearly when data is unavailable or too early to interpret.',
         ],
       },
     ],
@@ -428,20 +468,22 @@ export const articles = [
   },
   {
     slug: 'local-seo-multi-location-playbook',
-    title: 'Local SEO for multi-location businesses: a practical playbook',
+    title: 'Multi-Location Local SEO Playbook',
     excerpt:
-      'How to scale location pages, profiles and reviews without creating thin duplicates or losing control of the brand.',
+      'How to scale location pages, Google Business Profiles and reviews across branches without thin duplicate pages, competing locations or inconsistent business data.',
     category: 'Local SEO',
     date: '2026-10-22',
-    updated: '2026-10-22',
-    readTime: '8 min read',
+    updated: '2026-12-18',
+    readTime: '10 min read',
     author: 'Cedar Click Editorial',
     authorRole: 'Editorial team',
     tone: 'amber',
     featured: false,
     content: [
       {
+        heading: 'What is multi-location SEO?',
         paragraphs: [
+          'Multi-location SEO is the system that keeps location pages, Google Business Profiles, citations, reviews and reporting accurate and distinct across two or many branches. It is less about running separate local campaigns and more about governance: one source of truth for location data, page templates that carry genuine local substance and reporting by location instead of a national average.',
           'Multi-location SEO fails in two predictable ways: every location page is a near-duplicate with the city name swapped, or every profile is managed inconsistently by whoever has the login. Both create the same outcome — weak local visibility and a confusing customer experience.',
         ],
       },
@@ -475,6 +517,24 @@ export const articles = [
         heading: 'Measure at the right level',
         paragraphs: [
           'Report by location: map views, calls, direction requests, website clicks and qualified enquiries. A national average hides the fact that three branches are thriving and seven are invisible.',
+        ],
+      },
+      {
+        heading: 'How many location pages should we create?',
+        paragraphs: [
+          'Create a page only for a real physical location or a clearly defined service area with a genuine operating commitment and enough unique content to help a visitor. A page that would still make sense with the city name swapped out is not ready to publish. Service-area businesses without a storefront should usually use regional service pages rather than fake address pages.',
+        ],
+      },
+      {
+        heading: 'How do you stop nearby locations competing?',
+        paragraphs: [
+          'Give each location a clear set of services and service areas, avoid near-duplicate copy, and check overlapping queries in Search Console. Review local pack visibility and landing pages per location on a regular cadence so cannibalisation and coverage gaps surface early.',
+        ],
+      },
+      {
+        heading: 'How long does multi-location SEO take?',
+        paragraphs: [
+          'Profile and data corrections can appear within days once approved. Location-page rankings and review growth usually take weeks to months and vary by market competition. Reporting should compare each location with its own baseline and with similar locations rather than a single national average.',
         ],
       },
     ],

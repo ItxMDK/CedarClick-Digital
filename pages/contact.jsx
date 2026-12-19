@@ -8,7 +8,6 @@ import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { contactFaqs, site } from '../data/site'
 import { photos } from '../data/images'
-import { faqNode } from '../lib/schema'
 
 export default function ContactPage() {
   return (
@@ -17,15 +16,6 @@ export default function ContactPage() {
         title="Contact Cedar Click — Request a Consultation"
         description="Talk to Cedar Click about SEO, AEO, GEO, paid media, content, social, web or a full growth programme. A senior lead replies within one business day."
         pageType="ContactPage"
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [faqNode(contactFaqs)],
-          }),
-        }}
       />
 
       <PageHero
@@ -135,6 +125,15 @@ export default function ContactPage() {
                         </li>
                       ))}
                     </ol>
+                  </div>
+
+                  <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
+                    <h2 className="font-display text-lg font-semibold text-ink">How we handle your details</h2>
+                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
+                      <li>The form submits over HTTPS to Cedar Click’s own server endpoint, which validates and delivers it by email.</li>
+                      <li>We use your details only to reply to this enquiry. We do not sell or share them for marketing.</li>
+                      <li>Our email delivery provider processes the message on our behalf. Read the <Link href="/privacy" className="font-semibold text-brand-700 underline underline-offset-2">privacy policy</Link>.</li>
+                    </ul>
                   </div>
 
                   <CoverImage

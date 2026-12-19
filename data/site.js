@@ -30,8 +30,11 @@ export const navLinks = [
 
 // Capability facts only. No client counts, ratings or performance claims are
 // published until they can be verified.
+// The services count below is verified against the catalogue by
+// scripts/audit-data.mjs so the homepage, about page and schema can never drift
+// from the real number of service routes.
 export const stats = [
-  { value: '100+', label: 'services offered' },
+  { value: '170', label: 'services offered' },
   { value: '12', label: 'service categories' },
   { value: '3', label: 'search disciplines' },
   { value: 'Worldwide', label: 'service coverage' },

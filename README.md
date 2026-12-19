@@ -264,11 +264,13 @@ Alternative: a `<meta name="google-site-verification" content="…">` tag is alr
 
 `components/LeadForm.jsx` is shared by contact, consultation and website-audit.
 
-- Client-side validation, accessible errors and a honeypot field.
-- **No fake submission.** The form prepares an email in the visitor's mail app and says so plainly.
-- No secrets or API keys in client code.
+- Client-side validation, accessible errors, a honeypot field and a minimum fill time.
+- Submits over HTTPS to the server-side endpoint `pages/api/lead.jsx`.
+- Validates and rate-limits on the server, then delivers by email (Resend), webhook or an explicitly configured local store.
+- If no delivery channel is configured the endpoint returns `503` and the form shows an honest failure with a direct email fallback. It never reports a submission that did not happen.
+- Conversion events (`consultation_submit`, `website_audit_request`, `primary_cta_click`, `contact_email_click`) fire only after the server confirms delivery.
 
-To add a real backend, replace the mailto hand-off in `LeadForm` with a server endpoint and update the copy so it remains truthful.
+Configure delivery in `.env.local` (see `.env.example`), then test with `node scripts/test-lead-endpoint.mjs http://localhost:3100`.
 
 ### Analytics
 

@@ -39,6 +39,7 @@ export const articleSources = {
     { label: 'Google Search Essentials', href: 'https://developers.google.com/search/docs/essentials' },
     { label: 'Creating helpful, reliable, people-first content', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
     { label: 'AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
+    { label: 'Search Console performance report', href: 'https://support.google.com/webmasters/answer/7576553' },
   ],
   'answer-engine-optimization-guide': [
     { label: 'AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
@@ -58,6 +59,7 @@ export const articleSources = {
   'local-seo-multi-location-playbook': [
     { label: 'Google Business Profile Help', href: 'https://support.google.com/business' },
     { label: 'Improve local ranking', href: 'https://support.google.com/business/answer/7091' },
+    { label: 'Local business structured data', href: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
   ],
   'google-ads-structure-creative-measurement': [
     { label: 'Google Ads Help', href: 'https://support.google.com/google-ads' },
@@ -84,6 +86,41 @@ export const articleSources = {
   'brand-positioning-framework': [
     { label: 'Creating helpful content', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
     { label: 'Google Search Essentials', href: 'https://developers.google.com/search/docs/essentials' },
+  ],
+}
+
+// External sources for blog notes, so every published piece links to the
+// primary documentation behind its time-sensitive claims.
+export const blogSources = {
+  'google-ai-mode-changed-the-click': [
+    { label: 'Google Search Central: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
+    { label: 'Search Console performance report', href: 'https://support.google.com/webmasters/answer/7576553' },
+  ],
+  'five-blocks-of-an-answer-ready-page': [
+    { label: 'Google Search Central: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
+    { label: 'Structured data introduction', href: 'https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data' },
+  ],
+  'stop-reporting-average-position': [
+    { label: 'Search Console performance report', href: 'https://support.google.com/webmasters/answer/7576553' },
+    { label: 'Creating helpful, reliable, people-first content', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
+  ],
+  'geo-audit-what-ai-says-about-your-brand': [
+    { label: 'Google Search Central: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
+    { label: 'OpenAI: ChatGPT Search help', href: 'https://help.openai.com/en/articles/9237897-chatgpt-search' },
+  ],
+  'landing-page-test-before-ad-spend': [
+    { label: 'Google Ads Help: Conversion tracking', href: 'https://support.google.com/google-ads/answer/1722054' },
+    { label: 'web.dev: Core Web Vitals', href: 'https://web.dev/articles/vitals' },
+  ],
+  'email-deliverability-is-revenue-work': [
+    { label: 'Email sender guidelines', href: 'https://support.google.com/mail/answer/81126' },
+  ],
+  '100-services-is-a-diagnostic': [
+    { label: 'Google Search Essentials', href: 'https://developers.google.com/search/docs/essentials' },
+  ],
+  'tracking-ai-answer-visibility': [
+    { label: 'Google Search Central: AI features and your website', href: 'https://developers.google.com/search/docs/appearance/ai-features' },
+    { label: 'OpenAI: ChatGPT Search help', href: 'https://help.openai.com/en/articles/9237897-chatgpt-search' },
   ],
 }
 

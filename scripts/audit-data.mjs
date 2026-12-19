@@ -10,10 +10,16 @@
  * Usage: node scripts/audit-data.mjs
  */
 
+import { existsSync, statSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { services, serviceCount, serviceCategories } from '../data/services/index.js'
 import { articles } from '../data/articles.js'
 import { blogPosts } from '../data/blog.js'
 import { industries } from '../data/industries.js'
+import { resources } from '../data/resources.js'
+import { keywordClusters } from '../data/keyword-map.js'
+import { stats } from '../data/site.js'
 import {
   faqs,
   contactFaqs,
@@ -255,6 +261,75 @@ for (const post of [...articles, ...blogPosts]) {
   postSlugs.add(post.slug)
   if (!post.excerpt || post.excerpt.length < 80) fail(`short excerpt on post "${post.slug}"`)
 }
+
+// 8. Service count consistency.
+//
+// The homepage, About page, services hub and schema derive their numbers from
+// the catalogue, but the stats array is hand-maintained. Fail if it drifts.
+const statsCount = stats.find((stat) => stat.label === 'services offered')
+if (statsCount && statsCount.value !== String(serviceCount)) {
+  fail(`data/site.js stats says "${statsCount.value} services offered" but catalogue has ${serviceCount}`)
+}
+const categoryTotal = serviceCategories.reduce(
+  (total, category) => total + services.filter((service) => service.categorySlug === category.slug).length,
+  0
+)
+if (categoryTotal !== serviceCount) {
+  fail(`${serviceCount - categoryTotal} service(s) are not assigned to a known category`)
+}
+
+// 9. Resources integrity.
+const resourceSlugs = new Set()
+const allServiceSlugs = new Set(services.map((service) => service.slug))
+const allArticleSlugs = new Set(articles.map((article) => article.slug))
+for (const resource of resources) {
+  if (resourceSlugs.has(resource.slug)) fail(`duplicate resource slug "${resource.slug}"`)
+  resourceSlugs.add(resource.slug)
+  if (!resource.summary || resource.summary.length < 80) fail(`short resource summary "${resource.slug}"`)
+  if (!resource.sections?.length) fail(`resource "${resource.slug}" has no sections`)
+  if (!resource.faqs?.length) fail(`resource "${resource.slug}" has no FAQs`)
+  for (const slug of resource.relatedServices || []) {
+    if (!allServiceSlugs.has(slug)) fail(`resource "${resource.slug}" links unknown service "${slug}"`)
+  }
+  for (const slug of resource.relatedArticles || []) {
+    if (!allArticleSlugs.has(slug)) fail(`resource "${resource.slug}" links unknown article "${slug}"`)
+  }
+  for (const slug of resource.relatedResources || []) {
+    if (!resourceSlugs.has(slug) && !resources.some((item) => item.slug === slug)) {
+      fail(`resource "${resource.slug}" links unknown resource "${slug}"`)
+    }
+  }
+  if (resource.download) {
+    const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+    const file = path.join(root, 'public', resource.download.href)
+    try {
+      if (!existsSync(file) || statSync(file).size < 100) fail(`resource "${resource.slug}" download missing or empty: ${file}`)
+    } catch {
+      fail(`resource "${resource.slug}" download check failed: ${file}`)
+    }
+  }
+}
+console.log(`  · ${resources.length} resources checked`)
+
+// 10. Keyword-to-URL map integrity.
+for (const cluster of keywordClusters) {
+  const url = cluster.primaryUrl
+  if (url.startsWith('/services/')) {
+    const slug = url.split('/')[2]
+    if (!allServiceSlugs.has(slug)) fail(`keyword cluster "${cluster.id}" primary URL ${url} does not resolve to a service`)
+  }
+  if (url.startsWith('/articles/')) {
+    const slug = url.split('/')[2]
+    if (!allArticleSlugs.has(slug)) fail(`keyword cluster "${cluster.id}" primary URL ${url} does not resolve to an article`)
+  }
+  for (const support of cluster.supportingUrls || []) {
+    if (support.startsWith('/resources/')) {
+      const slug = support.split('/')[2]
+      if (!resources.some((item) => item.slug === slug)) fail(`keyword cluster "${cluster.id}" supporting URL ${support} unknown resource`)
+    }
+  }
+}
+console.log(`  · ${keywordClusters.length} keyword clusters mapped`)
 
 console.log(`\n${problems ? `${problems} problem(s) found` : 'No problems found'}\n`)
 process.exitCode = problems ? 1 : 0

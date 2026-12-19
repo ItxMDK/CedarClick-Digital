@@ -40,8 +40,8 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Digital Marketing Blog: SEO, AI Search & Paid Media"
-        description="Cedar Click’s marketing blog: current notes on search, AI visibility, paid media, content and analytics — written by the team doing the work."
+        title="Digital Marketing Insights: SEO & AI Search"
+        description="Cedar Notes, the Cedar Click blog: current notes on SEO, AI search visibility, paid media, content and measurement — written by the team doing the work."
         pageType="CollectionPage"
       />
       <script
@@ -245,6 +245,18 @@ export default function BlogPage() {
                     <p className="mt-1 text-xs text-muted">SEO, AEO, GEO, CRO and more</p>
                   </div>
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand-700 text-white transition-transform group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </Link>
+                <Link
+                  href="/resources"
+                  className="group flex items-center justify-between gap-4 rounded-3xl border border-line bg-cream-soft p-5 transition-all hover:border-brand-200 hover:shadow-soft"
+                >
+                  <div>
+                    <p className="text-sm font-bold text-ink">Free resources</p>
+                    <p className="mt-1 text-xs text-muted">Checklists, templates and frameworks</p>
+                  </div>
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-700 text-white transition-transform group-hover:-translate-y-0.5">
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>

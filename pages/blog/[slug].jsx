@@ -1,9 +1,10 @@
 import PostDetail from '../../components/PostDetail'
 import { blogPosts, getBlogPost } from '../../data/blog'
-import { tagsFor } from '../../data/taxonomy'
+import { blogSources, tagsFor } from '../../data/taxonomy'
 import { servicesForPost } from '../../data/related'
+import { resourceLinks, resourcesForPost } from '../../data/resources'
 
-export default function BlogPostPage({ post, related }) {
+export default function BlogPostPage({ post, related, postResources }) {
   return (
     <PostDetail
       post={post}
@@ -13,7 +14,9 @@ export default function BlogPostPage({ post, related }) {
       sectionHref="/blog"
       bodyLabel="In this note"
       tags={tagsFor('blog', post.slug)}
+      sources={blogSources[post.slug] || []}
       services={servicesForPost(post.slug)}
+      postResources={postResources}
     />
   )
 }
@@ -34,6 +37,7 @@ export async function getStaticProps({ params }) {
   )
   const rest = blogPosts.filter((item) => item.slug !== post.slug)
   const related = [...sameCategory, ...rest].slice(0, 3)
+  const postResources = resourceLinks(resourcesForPost(post.slug))
 
-  return { props: { post, related } }
+  return { props: { post, related, postResources } }
 }

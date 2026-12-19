@@ -9,7 +9,6 @@ import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { consultationFaqs, site } from '../data/site'
 import { photos } from '../data/images'
-import { faqNode } from '../lib/schema'
 
 const expectations = [
   'A 30–45 minute conversation with a practice lead, not a salesperson.',
@@ -31,15 +30,6 @@ export default function ConsultationPage() {
       <Seo
         title="Request a Digital Marketing Consultation"
         description="Request a consultation with Cedar Click. A 30–45 minute conversation with a practice lead to diagnose the business goal, funnel and constraint. No pitch deck, no obligation."
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@graph': [faqNode(consultationFaqs)],
-          }),
-        }}
       />
 
       <PageHero
@@ -75,8 +65,9 @@ export default function ConsultationPage() {
                   defaultReason="Request a consultation"
                   messageLabel="What would you like to improve?"
                   messagePlaceholder="The business goal, what you have tried, and what is getting in the way."
-                  submitLabel="Prepare consultation request"
-                  trackingName="consultation_prepared"
+                  submitLabel="Send consultation request"
+                  submitEvent="consultation_submit"
+                  formType="consultation"
                 />
               </Reveal>
             </div>

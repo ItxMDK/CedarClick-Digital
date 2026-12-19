@@ -8,6 +8,7 @@ import { servicesByCategory } from '../data/services'
 import { industries } from '../data/industries'
 import { blogPosts } from '../data/blog'
 import { articles } from '../data/articles'
+import { resources } from '../data/resources'
 
 const mainPages = [
   ['/', 'Home'],
@@ -23,6 +24,7 @@ const mainPages = [
   ['/testimonials', 'Client experience'],
   ['/blog', 'Blog'],
   ['/articles', 'Articles'],
+  ['/resources', 'Free resources'],
   ['/glossary', 'A–Z glossary'],
   ['/consultation', 'Request a consultation'],
   ['/website-audit', 'Free website audit'],
@@ -147,6 +149,19 @@ export default function HtmlSitemapPage() {
                 <li key={article.slug}>
                   <Link href={`/articles/${article.slug}`} className="text-sm text-ink-soft hover:text-brand-700">
                     {article.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal>
+            <SectionHeading eyebrow="Resources" title="Checklists, templates and frameworks." />
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+              {resources.map((resource) => (
+                <li key={resource.slug}>
+                  <Link href={`/resources/${resource.slug}`} className="text-sm font-semibold text-ink-soft hover:text-brand-700">
+                    {resource.title}
                   </Link>
                 </li>
               ))}

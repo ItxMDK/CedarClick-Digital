@@ -1,6 +1,7 @@
 import { serviceCategories, services } from '../data/services'
 import { blogCategories, blogPosts } from '../data/blog'
 import { articleCategories, articles } from '../data/articles'
+import { resources } from '../data/resources'
 import { projects } from '../data/projects'
 import { roles } from '../data/roles'
 import { industries } from '../data/industries'
@@ -39,6 +40,7 @@ export async function getServerSideProps({ res }) {
     ['/case-studies', '0.6', 'monthly'],
     ['/blog', '0.9', 'weekly'],
     ['/articles', '0.9', 'weekly'],
+    ['/resources', '0.8', 'monthly'],
     ['/glossary', '0.8', 'weekly'],
     ['/about', '0.7', 'monthly'],
     ['/global', '0.7', 'monthly'],
@@ -72,6 +74,7 @@ export async function getServerSideProps({ res }) {
     ...roles.map((role) => url(`/careers/${role.slug}`, today, 'monthly', '0.5')),
     ...blogPosts.map((post) => url(`/blog/${post.slug}`, post.updated || post.date, 'monthly', '0.7', postImage(post.slug))),
     ...articles.map((article) => url(`/articles/${article.slug}`, article.updated || article.date, 'monthly', '0.8', postImage(article.slug))),
+    ...resources.map((resource) => url(`/resources/${resource.slug}`, resource.updated, 'monthly', '0.7')),
     ...blogCategories.map((category) => url(`/blog/category/${categoryToSlug(category)}`, today, 'monthly', '0.5')),
     ...articleCategories.map((category) => url(`/articles/category/${categoryToSlug(category)}`, today, 'monthly', '0.5')),
     ...allTagsFor('blog').map((tag) => url(`/blog/tag/${tag.slug}`, today, 'monthly', '0.4')),

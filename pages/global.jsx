@@ -9,7 +9,7 @@ import CTASection from '../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { photos } from '../data/images'
 import { site } from '../data/site'
-import { ORG_ID, faqNode } from '../lib/schema'
+import { ORG_ID } from '../lib/schema'
 
 const changes = [
   {
@@ -152,7 +152,6 @@ export default function GlobalPage() {
         areaServed: 'Worldwide',
         availableLanguage: 'English',
       },
-      faqNode(globalFaqs),
     ],
   }
 
