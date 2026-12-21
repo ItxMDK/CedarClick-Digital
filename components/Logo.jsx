@@ -7,7 +7,7 @@ export default function Logo({ light = false, className = '' }) {
       {/* Brand Name and Tagline */}
       <span className="flex min-w-0 flex-col items-start justify-center gap-1">
         <Image
-          src="/images/CedarClick.png"
+          src="/images/CedarClick.webp"
           alt="CedarClick Digital"
           width={180}
           height={48}
