@@ -143,7 +143,7 @@ The link audit is dependency-free (`scripts/check-links.mjs`) and exits non-zero
 
 - `/privacy`, `/terms`, `/cookie-policy`, `/disclaimer`, `/accessibility`, `/editorial-policy`, `/content-corrections`
 - `/sitemap` — human-readable sitemap
-- `/sitemap.xml` — static sitemap index → `/sitemap-index.xml` (server-rendered)
+- `/sitemap.xml` — generated XML sitemap with all public URLs (server-rendered)
 - `/404`
 - Legacy URLs (`/portfolio`, `/pricing`, `/insights`, old service slugs, old work slugs) redirect permanently via `next.config.mjs`.
 
@@ -233,7 +233,7 @@ The site is optimised as one visibility programme: classic search (SEO), direct 
 
 **Crawl, linking and discovery**
 
-- `pages/sitemap-index.xml.jsx` generates the XML sitemap from the same data that builds the routes. `public/sitemap.xml` is the static index.
+- `pages/sitemap.xml.jsx` generates the XML sitemap from the same data that builds the routes; `/sitemap-index.xml` serves the same file.
 - `public/robots.txt` allows standard crawlers and major AI/answer-engine crawlers.
 - `public/llms.txt` is an assistant-readable map with entity facts, core pages, flagship services and the pricing/proof policy.
 - `data/related.js` powers “Related reading” blocks on service, category and industry pages, connecting commercial pages to guides and notes.
@@ -376,7 +376,7 @@ The technical prerequisites are already in the repository:
 | --- | --- |
 | Crawlable pages | Static generation; only `/404` is `noindex` |
 | `robots.txt` | Present, allows all crawlers and major AI bots, declares the sitemap |
-| XML sitemap | `/sitemap.xml` index → `/sitemap-index.xml`, generated from data |
+| XML sitemap | `/sitemap.xml` generated from data (all public URLs) |
 | Canonical URLs | Self-referencing canonical on every page via `components/Seo.jsx` |
 | Google verification | Both meta tag and HTML file are present |
 | Structured data | Organization, WebSite, Service, FAQPage, Article, BreadcrumbList |
@@ -404,7 +404,7 @@ Search Console or by searching `site:<domain>`.
 
 1. **Canonical domain.** The site currently uses `https://cedarclick.netlify.app`. A `netlify.app` subdomain is a real limitation for trust and rankings; a custom domain is strongly preferred. To move, update:
    - `data/site.js` (`site.url`),
-   - `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`,
+   - `public/robots.txt`, `public/llms.txt`,
    - `.env.example` / `.env.local`,
    - `next.config.mjs` only if redirects need the new host.
 2. **Contact details** in `data/site.js`: the current address is a personal `proton.me` mailbox. A domain-matched address looks more credible to both buyers and search engines.
@@ -636,7 +636,7 @@ without its data, or vice versa.
 
 ### 4. Discovery: sitemap, robots and AI crawlers
 
-- `public/sitemap.xml` is a sitemap **index** pointing at `/sitemap-index.xml`.
+- `pages/sitemap.xml.jsx` generates the XML sitemap from the same data that builds the routes; `/sitemap-index.xml` serves the same file.
 - `pages/sitemap-index.xml.jsx` builds the URL set on the server from the same
   data files, so it never lists a page that does not exist.
 - `public/robots.txt` allows standard crawlers and explicitly allows the major
