@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Click">
-  <rect width="64" height="64" rx="14" fill="#145C52" />
-  <path d="M32 9 44 24H20L32 9Z" fill="#A8CEC4" />
-  <path d="M32 20 48 37H16L32 20Z" fill="#74B0A2" />
-  <path d="M32 31 54 50H10L32 31Z" fill="#D3E7E1" />
-  <rect x="30" y="47" width="4" height="8" rx="2" fill="#E9A93A" />
-  <circle cx="47" cy="15" r="7" fill="none" stroke="#E9A93A" stroke-width="2" />
-  <circle cx="47" cy="15" r="2.6" fill="#E9A93A" />
+  <!-- Left C shape: dark slate gray, opening to the right -->
+  <path d="M 30 12 A 20 20 0 1 1 30 52" fill="none" stroke="#2A343D" stroke-width="9" stroke-linecap="butt" />
+  <!-- Right C shape: teal, opening to the left, nested inside left C -->
+  <path d="M 34 16 A 18 18 0 1 0 34 48" fill="none" stroke="#009B9E" stroke-width="9" stroke-linecap="butt" />
+  <!-- Leaf: dark teal/green, centered in right C opening, pointing up-right -->
+  <path d="M 30 30 Q 34 24 40 22 Q 36 28 32 32 Q 30 34 28 36 Z" fill="#004F4F" />
+  <path d="M 28 36 Q 32 30 40 22" fill="none" stroke="#004F4F" stroke-width="1" />
 </svg>
